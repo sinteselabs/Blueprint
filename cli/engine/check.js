@@ -23,6 +23,7 @@ const STEPS = ["system-description", "requirements", "modeling", "architecture",
 const STEP_SITUATIONS = ["not-started", "open", "advanced", "closed"];
 const DOCUMENT_SITUATIONS = ["not-started", "in-progress", "ready"];
 const MARKS = { start: "<!-- blueprint:start -->", end: "<!-- blueprint:end -->" };
+const BLUEPRINT_MARKS = /<!--\s*\/?blueprint:(?:start|end|planned)\s*-->/g;
 const LINK = /(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
 
 /**
@@ -335,7 +336,7 @@ export async function check(project) {
           continue;
         }
         for (const file of files) {
-          const text = read(file);
+          const text = read(file).replace(BLUEPRINT_MARKS, "");
           if (text.includes("{{") || text.includes("<!--")) leftovers.push(file);
         }
       }

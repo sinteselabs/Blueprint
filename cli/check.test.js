@@ -93,6 +93,25 @@ describe("blueprint check", () => {
     assert.match(out, /problem\s+no ready document carries a leftover of its template/);
   });
 
+  it("allows official blueprint:planned markers in a ready document", async () => {
+    const withRoadmap = (text) => text.replace("| decisions | ready | docs/decisions.md |", "| decisions | ready | docs/decisions.md |\n| code-roadmap | ready | docs/code-roadmap.md |");
+    const folder = project("planned-markers", withRoadmap);
+    put(
+      join(folder, "docs", "code-roadmap.md"),
+      "# Code roadmap\n\n<!-- blueprint:planned -->\n## Planned\n\n| Area | Path | What will live there | Task |\n|---|---|---|---|\n| API | `src/api/` | Endpoints | 01-01 |\n<!-- /blueprint:planned -->\n",
+    );
+
+    const clean = await cli(folder, "check");
+    assert.equal(clean.code, 0, clean.out);
+    assert.match(clean.out, /nothing is wrong/);
+
+    put(join(folder, "docs", "code-roadmap.md"), "# Code roadmap\n\n<!-- Template comment -->\n<!-- blueprint:planned -->\n<!-- /blueprint:planned -->\n");
+    const dirty = await cli(folder, "check");
+    assert.equal(dirty.code, 1, dirty.out);
+    assert.match(dirty.out, /problem\s+no ready document carries a leftover of its template/);
+    assert.match(dirty.out, /docs\/code-roadmap\.md/);
+  });
+
   it("finds a link between documents that leads nowhere", async () => {
     const folder = project("broken-link");
     put(join(folder, "docs", "system-description.md"), "# Descrição do sistema\n\nVeja os [requisitos](requirements.md) e o [plano](plan.md).\n");
