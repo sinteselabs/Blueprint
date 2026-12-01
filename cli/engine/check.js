@@ -23,7 +23,7 @@ const STEPS = ["system-description", "requirements", "modeling", "architecture",
 const STEP_SITUATIONS = ["not-started", "open", "advanced", "closed"];
 const DOCUMENT_SITUATIONS = ["not-started", "in-progress", "ready"];
 const MARKS = { start: "<!-- blueprint:start -->", end: "<!-- blueprint:end -->" };
-const BLUEPRINT_MARKS = /<!--\s*\/?blueprint:(?:start|end|planned)\s*-->/g;
+const BLUEPRINT_MARKS = /<!--\s*\/?blueprint:(?:start|end|planned|removed)\s*-->/g;
 const LINK = /(?<!!)\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
 
 /**

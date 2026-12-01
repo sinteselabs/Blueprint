@@ -112,6 +112,17 @@ describe("blueprint check", () => {
     assert.match(dirty.out, /docs\/code-roadmap\.md/);
   });
 
+  it("allows official blueprint:removed markers in a ready document", async () => {
+    const folder = project("removed-markers");
+    put(
+      join(folder, "docs", "decisions.md"),
+      "# Decisões\n\n## D-001 · Aplicativo web em vez de aplicativo de celular\n\n- **Decisão:** aplicativo web.\n- **Situação:** decidida\n\n<!-- blueprint:removed -->\n| Nº | Requisito | Removido por | Por quê |\n|---|---|---|---|\n| FR-07 | Lembrete por SMS | 03-02 | Custo |\n<!-- /blueprint:removed -->\n",
+    );
+    const { code, out } = await cli(folder, "check");
+    assert.equal(code, 0, out);
+    assert.match(out, /nothing is wrong/);
+  });
+
   it("finds a link between documents that leads nowhere", async () => {
     const folder = project("broken-link");
     put(join(folder, "docs", "system-description.md"), "# Descrição do sistema\n\nVeja os [requisitos](requirements.md) e o [plano](plan.md).\n");
