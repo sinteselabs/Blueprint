@@ -1,6 +1,6 @@
 ---
 name: blueprint-setup
-description: Prepares a project for agentic development once its Blueprint documents are written. Use when the plan is closed and the repository has to be made ready, or when the user asks to prepare the environment, the agent entry file or the project journal. Writes the Blueprint block of the entry file, connects memory and observability through a tool or the project journal, writes a roadmap of the code so an agent reads only the part a task touches, adds a playbook per role when a team develops, runs the project check, and says what it could not connect.
+description: Prepares a project for agentic development once its Blueprint documents are written. Use when the plan is closed and the repository has to be made ready, or when the user asks to prepare the environment, the agent entry file or the project journal. Writes the Blueprint block of the entry file, checks for the lore and Index Memory connectors and asks the user to install the ones missing, connects memory, the documents wiki and observability through them or the project journal, writes a roadmap of the code so an agent reads only the part a task touches, adds a playbook per role when a team develops, runs the project check, and says what it could not connect.
 ---
 
 # Blueprint: setup
@@ -25,8 +25,8 @@ on the person's machine.
    folders above. If there is none, say that you found no Blueprint project
    here and stop: there is nothing to prepare yet.
 2. **Read the state whole.** From it: `documents_at`, `tasks_at`,
-   `document_language`, `developers`, `memory`, `observability`, and the plan's
-   situation.
+   `document_language`, `developers`, `memory`, `wiki`, `observability`, and
+   the plan's situation.
 3. **If the plan is not closed,** say so and what is missing. Preparing a
    project whose plan is not written leaves an entry file pointing at a plan
    that does not exist. Ask whether to go on all the same.
@@ -79,9 +79,20 @@ in it, between two marks, and touches nothing else:
 The block is also what says that this project was prepared. Nothing in the
 state file records it: the mark in the entry file is the fact.
 
-## 3. Memory and observability
+## 3. Memory, the documents wiki and observability
 
-The state's `memory` and `observability` say `journal` or name a tool.
+**lore and Index Memory are asked of everyone.** Blueprint depends on no tool,
+and asks every person for these two connectors: lore keeps the project's
+memory across sessions and agents, and Index Memory keeps the documents as a
+wiki, in a Documents Hub with one page per document. Check whether each one
+answers before you ask: one that answers is used without asking. For one that
+does not, ask once, with what it gives this project and how to install it.
+[references/lore-and-index-memory.md](references/lore-and-index-memory.md) has
+the check, the installation for each agent, the `.ai-memory.toml`, and how the
+Documents Hub is built and kept true.
+
+The state's `memory` and `observability` say `journal` or name a tool, and
+`wiki` says `none` or where the Documents Hub is.
 
 **With the journal,** which is the way that needs nothing installed: make sure
 `.blueprint/journal/` exists, with `milestones.md` and the session records.
@@ -194,8 +205,9 @@ In this order, about ten lines:
    roadmap, how many areas it has and whether it describes code that exists or
    code that is planned. For the commands, which ones the entry file has and
    where each came from.
-3. **Memory and observability:** one line each, saying what records what, or
-   what is missing and what the person has to do once.
+3. **Memory, the documents wiki and observability:** one line each, saying
+   what records what, or what is missing and what the person has to do once.
+   For the Documents Hub, how many pages it has.
    When the entry file got the section for more than one agent, one line
    saying so, with the work mode.
 4. **What the check found,** one line, or that it found nothing.

@@ -11,7 +11,7 @@ The two marks stay exactly as they are: they are what the next session finds. --
 
 | What | Where |
 |---|---|
-| The documents | {{docs/}} |
+| The documents | {{docs/}}{{, and a copy for people to read in the Documents Hub of Index Memory, when the state's `wiki` names one}} |
 | The plan, and one spec per task | {{docs/plan.md}}, {{docs/specs/}} |
 | Where the project is, for any session | `.blueprint/state.md` |
 | The decisions, each with its reason | {{docs/decisions.md}} |
@@ -60,7 +60,9 @@ that replaces one changes its line here.
    above changes its row in the same commit. When it is delivered, its spec's
    situation becomes in review, never done (rule 14), and any document the
    task made untrue (a command, a field, a flow, a path) is corrected in the
-   same delivery, and you say which.
+   same delivery, and you say which. {{When the state's `wiki` names a
+   Documents Hub: each document changed is copied to its page there in the same
+   delivery; the file is the source.}}
 3. **Do not read the whole codebase to find where to work.** Open
    {{docs/code-roadmap.md}}, find the area the task touches, and read only the
    paths on its row and the ones it lists under "Also read", with the area's
@@ -91,7 +93,9 @@ that replaces one changes its line here.
    watching" below). A decision that is costly to undo goes to
    {{docs/decisions.md}} with its reason, who decided and the date. A phase
    delivered goes to the milestones. {{When a tool keeps the memory: and to
-   NAME, following its own instructions.}}
+   NAME, following its own instructions. With lore, the hooks record each
+   session by themselves; read it before you start, for what other sessions
+   learned.}}
 8. **A change the plan does not cover.** If it is small, do it and say in one
    line what you did. Small means: it touches one part of the code, it brings no
    decision that is costly to undo, it brings no new fact about the project (the

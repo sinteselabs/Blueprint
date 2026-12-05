@@ -27,6 +27,8 @@ KEYS = [
     "blueprint_state", "project", "starting_point", "document_language", "developers",
     "documents_at", "tasks_at", "memory", "observability", "updated", "updated_by",
 ]
+# A key added after format 1 was published: a state written before it has none.
+OPTIONAL_KEYS = ["wiki"]
 STARTING_POINTS = {"start", "improve", "refactor"}
 SECTIONS = [
     "Project kind", "Criteria the person declared", "Steps", "Documents", "Main questions",
@@ -91,6 +93,9 @@ def check_fields(fields: dict[str, str], problems: list[str]) -> None:
     for key in ("project", "document_language", "documents_at", "tasks_at", "memory", "observability", "updated_by"):
         if not fields[key]:
             problems.append(f"{key} is empty")
+    wiki = fields.get("wiki")
+    if wiki is not None and wiki != "none" and not re.fullmatch(r"index-memory \S+", wiki):
+        problems.append(f"wiki is '{wiki}': it must be none, or index-memory and the Documents Hub's id")
 
 
 def sections(lines: list[str], start: int, problems: list[str]) -> dict[str, list[str]]:
@@ -222,7 +227,7 @@ def check(path: Path, template: bool) -> list[str]:
     for key in missing:
         problems.append(f"the header has no {key}")
     for key in fields:
-        if key not in KEYS:
+        if key not in KEYS and key not in OPTIONAL_KEYS:
             problems.append(f"{key} is not a field of the format")
     found = sections(lines, start, problems)
     if template or missing or any(name not in found for name in SECTIONS):
