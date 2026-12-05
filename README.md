@@ -200,6 +200,11 @@ A project prepared before 0.4.0 passes `check` as before, and its `AGENTS.md`
 block has no commands, no list of the decisions not to go against and no rule
 on tests. Run the `blueprint-setup` skill again to rewrite the block.
 
+A project prepared before 0.5.0 also passes `check`: its state has no `wiki`,
+which reads as none. Its `AGENTS.md` block still lets the agent that built a
+task mark it done. Run the `blueprint-setup` skill again to rewrite the block
+with the review, and to be offered lore and Index Memory.
+
 Then open your coding agent in the folder and say what you want to do.
 
 ## What you get
