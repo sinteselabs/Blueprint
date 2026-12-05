@@ -399,6 +399,13 @@ export async function check(project) {
     } else skipped(`${kind} answers`, `${kind} is ${value}, and a script cannot tell whether it is answering`);
   }
 
+  // A state written before the wiki key existed has none, which means no Documents Hub.
+  const wiki = state.header.wiki;
+  if (wiki && wiki !== "none") {
+    if (!/^index-memory \S+$/.test(wiki)) problem("the state says where the Documents Hub is", `wiki is '${wiki}': write none, or index-memory and the Documents Hub's id`);
+    else skipped("the Documents Hub answers", `wiki is ${wiki}, and a script cannot tell whether Index Memory is answering`);
+  }
+
   const second = [];
   const walk = (at, depth) => {
     if (depth > 3) return;

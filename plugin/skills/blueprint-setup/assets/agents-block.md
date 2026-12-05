@@ -11,7 +11,7 @@ The two marks stay exactly as they are: they are what the next session finds. --
 
 | What | Where |
 |---|---|
-| The documents | {{docs/}} |
+| The documents | {{docs/}}{{, and a copy for people to read in the Documents Hub of Index Memory, when the state's `wiki` names one}} |
 | The plan, and one spec per task | {{docs/plan.md}}, {{docs/specs/}} |
 | Where the project is, for any session | `.blueprint/state.md` |
 | The decisions, each with its reason | {{docs/decisions.md}} |
@@ -58,9 +58,11 @@ that replaces one changes its line here.
    when" both hold. Run the tests before you say so: a check you could not run
    is said, never counted as passed. A task that adds or changes a command
    above changes its row in the same commit. When it is delivered, its spec's
-   situation becomes done, and any document the task made untrue (a command,
-   a field, a flow, a path) is corrected in the same delivery, and you say
-   which.
+   situation becomes in review, never done (rule 14), and any document the
+   task made untrue (a command, a field, a flow, a path) is corrected in the
+   same delivery, and you say which. {{When the state's `wiki` names a
+   Documents Hub: each document changed is copied to its page there in the same
+   delivery; the file is the source.}}
 3. **Do not read the whole codebase to find where to work.** Open
    {{docs/code-roadmap.md}}, find the area the task touches, and read only the
    paths on its row and the ones it lists under "Also read", with the area's
@@ -91,7 +93,9 @@ that replaces one changes its line here.
    watching" below). A decision that is costly to undo goes to
    {{docs/decisions.md}} with its reason, who decided and the date. A phase
    delivered goes to the milestones. {{When a tool keeps the memory: and to
-   NAME, following its own instructions.}}
+   NAME, following its own instructions. With lore, the hooks record each
+   session by themselves; read it before you start, for what other sessions
+   learned.}}
 8. **A change the plan does not cover.** If it is small, do it and say in one
    line what you did. Small means: it touches one part of the code, it brings no
    decision that is costly to undo, it brings no new fact about the project (the
@@ -124,6 +128,25 @@ that replaces one changes its line here.
 13. **Fail loudly.** Code that meets a state it did not expect stops with a
     message that names what is missing. It does not fall back to a default,
     skip or swallow the error, and a guard against bad data also reports it.
+14. **Who builds a task does not review it, and only a review takes it to
+    done.** When a task is delivered, start a reviewer: a new agent session
+    that never saw how the task was built, with no access to the builder's
+    conversation, notes or session record. {{How to start one in the agents
+    this project uses: a new session with `claude -p`, `codex exec` or
+    `gemini -p`, or a subagent started with an empty context.}} It gets only
+    the spec, the requirements and decisions the spec comes from, the branch,
+    and the delivery's "Result of the delivery" and "How to test". It reads the
+    change against the spec and runs its own battery: every check the entry
+    file lists, and tests it writes for what the spec promises and the delivery
+    does not prove. For a bug fix it also runs the new test against the code
+    without the fix, where it must fail; a test that passed while the bug was
+    real was wrong, and the review says so. It changes nothing in the
+    delivery: a test it wrote that should stay goes back with its findings. It
+    writes its verdict in the spec's "Review": approved, or returned with each
+    finding. A returned task goes back to whoever built it, and the next review
+    is done by a new reviewer session. Only after an approval does
+    {{the coordinator / the person}} set the spec's situation to done. A
+    task nobody could review stays in review, and the person is told.
 
 ### The method
 
@@ -159,14 +182,19 @@ and the work mode when only the unattended run applies. -->
    integrates the branches, writes `.blueprint/state.md`, {{docs/decisions.md}}
    and {{docs/test-plan.md}}: a worker writes what it decided or found in its
    session record.
-4. **The coordinator integrates one branch at a time,** then removes its
-   worktree and branch once the branch is in the remote main branch.
+4. **The coordinator integrates one branch at a time,** only after its review
+   approved it (rule 14), then removes its worktree and branch once the branch
+   is in the remote main branch.
 5. **Work mode: {{full / token-saving}}.** {{Full: every worker uses the
    strongest model and runs every check above; the coordinator runs them again
-   on each branch before merging it. / Token-saving: a cheaper model for small,
-   clear tasks; a worker runs the fast checks and the tests of what it touched;
-   the coordinator runs every check once, on all the finished branches merged
-   together, before pushing.}} The person changes the mode by saying so.
+   on each branch before merging it, never writes code, and follows a long
+   script (a build, a release) while it runs. / Token-saving: a cheaper model
+   for small, clear tasks; a worker runs the fast checks and the tests of what
+   it touched; the coordinator runs every check once, on all the finished
+   branches merged together, before pushing; it may make a fix of a few lines
+   with a clear cause itself, test first, in files no worker has claimed, and
+   reviewed like any delivery; and it runs a long script in the background and
+   reads only the end of its log.}} The person changes the mode by saying so.
 6. **An unattended run** starts with three questions, asked once and together:
    may it merge and deploy, which tasks are in it, and when it stops. During it,
    ask nothing: a decision that is costly to undo is taken with the recommended

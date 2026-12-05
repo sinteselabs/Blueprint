@@ -278,6 +278,17 @@ that tool's own instructions, and keep the state file in the project either way.
 If the tool does not answer, say so in one line and write to the journal until
 it is back.
 
+## When the documents have a wiki
+
+When the state's `wiki` says `index-memory` and an id, the project's
+documents have a copy in that Documents Hub, one page per file. Every time you
+write or change a document, copy it to its page in the same session, as the
+`blueprint-setup` skill's page on lore and Index Memory says: the file is the
+source, a page someone edited in the Hub is shown to the person before it is
+overwritten, and a Hub that does not answer is said and recorded as an open
+point, never skipped in silence. A state with `wiki: none`, or no `wiki`, has no
+copy to keep.
+
 ## Never
 
 - Never write a key, a token or a password in any of these files.

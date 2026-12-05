@@ -6,7 +6,7 @@ file per task, in the specs folder beside the plan, named with the phase and the
 task number: 01-01-task-name.md. A bug fix adds, at the end of the line
 below: · **Bug:** {{blocks / has a way around / cosmetic}}, breaks {{FR-03}}. -->
 
-**Phase:** {{1 · Name}} · **Situation:** {{not started / in progress / to test / done}} · **Needs:** {{the tasks that must be done first, by number: 01-01. "Nothing" when it can start now.}}
+**Phase:** {{1 · Name}} · **Situation:** {{not started / in progress / in review / done}} · **Needs:** {{the tasks that must be done first, by number: 01-01. "Nothing" when it can start now.}}
 
 ## What it does
 
@@ -61,3 +61,10 @@ the fix. Until then: "To be written on delivery."}}
 ## How to test
 
 {{Written when the task is delivered: what to run or open, and what should be seen. Until then: "To be written on delivery."}}
+
+## Review
+
+{{Written by the reviewer, never by whoever built the task: the date, the
+verdict (approved, or returned), what it ran and its result, and each finding
+with the file and line. A returned task gets a new entry at every review. Until
+then: "Not reviewed yet."}}

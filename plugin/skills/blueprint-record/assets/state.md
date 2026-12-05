@@ -7,6 +7,7 @@ developers: {{NUMBER}}
 documents_at: {{docs/ / tool name}}
 tasks_at: {{path / tool name}}
 memory: {{journal / tool name}}
+wiki: {{none / index-memory and the Documents Hub's id}}
 observability: {{journal / tool name}}
 updated: {{YYYY-MM-DDTHH:MM:SSZ}}
 updated_by: {{AGENT}}

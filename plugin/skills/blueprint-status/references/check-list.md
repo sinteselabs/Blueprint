@@ -8,8 +8,8 @@ through. Read the list yourself only when there is no Node on the machine or the
 command cannot run, and then say that you checked by
 reading.
 
-Two items no command can settle, which it reports as skipped: whether a memory or
-observability tool is answering, and whether two documents with different names
+Two items no command can settle, which it reports as skipped: whether a memory,
+observability or wiki tool is answering, and whether two documents with different names
 serve the same purpose. Those are for you to look at.
 
 Report the result as one line per problem. When there is none, one line says so.
@@ -67,7 +67,9 @@ Only when the architecture is closed: the test plan is written after it.
     the project was created in this very session.
 11. **When one of them names a tool,** say which tool, and whether you could
     see that it answers. If you have no way to check it, say that it was not
-    checked. Do not report it as working.
+    checked. Do not report it as working. The same holds for `wiki` when it
+    names a Documents Hub: `index-memory` and its id. `none`, or no `wiki` at
+    all, means the project has no hub; any other value is a problem.
 
 ## The prepared repository
 

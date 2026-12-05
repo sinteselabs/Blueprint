@@ -112,6 +112,23 @@ describe("blueprint check", () => {
     assert.match(dirty.out, /docs\/code-roadmap\.md/);
   });
 
+  it("says it cannot tell whether a Documents Hub answers, and reports a wiki it cannot read", async () => {
+    const hub = project("wiki-hub", (text) => text.replace("wiki: none", "wiki: index-memory 0192f3a8-6c1e-7b42-9d0a-00000000000a"));
+    const clean = await cli(hub, "check");
+    assert.equal(clean.code, 0, clean.out);
+    assert.match(clean.out, /skipped\s+the Documents Hub answers/);
+
+    const before = project("wiki-absent", (text) => text.replace("wiki: none\n", ""));
+    const old = await cli(before, "check");
+    assert.equal(old.code, 0, old.out);
+    assert.ok(!old.out.includes("Documents Hub"), "a state written before the key has no hub to report");
+
+    const wrong = project("wiki-wrong", (text) => text.replace("wiki: none", "wiki: notion"));
+    const bad = await cli(wrong, "check");
+    assert.equal(bad.code, 1, bad.out);
+    assert.match(bad.out, /problem\s+the state says where the Documents Hub is/);
+  });
+
   it("allows official blueprint:removed markers in a ready document", async () => {
     const folder = project("removed-markers");
     put(

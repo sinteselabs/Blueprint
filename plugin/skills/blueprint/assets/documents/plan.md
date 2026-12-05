@@ -14,7 +14,9 @@ Every task has a spec of its own, in the specs folder beside this file. -->
 - A task fits in one delivery someone can review in one sitting: about 400 changed
   lines or 10 files. One that will not fit is split before it starts.
 - A task is delivered with how to test it: what to run or open, and what should be seen.
-- {{Who marks a task as done, and anything else the person asked for.}}
+- Whoever builds a task does not review it. A reviewer that never saw how it was
+  built approves it, and only then is it marked done, by {{the coordinator, or the person}}.
+- {{Anything else the person asked for.}}
 
 ### Every task is done when
 
@@ -25,6 +27,7 @@ it and never repeats it. Keep only the lines this project can check. -->
 - {{The tests run and pass: the command, from "How it is built and checked".}}
 - {{The checks that run on every change pass: lint, types, the project check.}}
 - The code roadmap names any folder the task created, moved or deleted.
+- An independent review approved it, and wrote its verdict in the spec's "Review".
 
 ## How it is built and checked
 

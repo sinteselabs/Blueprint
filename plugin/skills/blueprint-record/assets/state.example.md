@@ -7,6 +7,7 @@ developers: 1
 documents_at: docs/
 tasks_at: docs/plan.md
 memory: journal
+wiki: none
 observability: journal
 updated: 2026-10-09T15:30:00Z
 updated_by: Claude Code

@@ -29,6 +29,7 @@ One `key: value` per line. No nesting, no lists, no quotes.
 | `documents_at` | Where the documents live: a folder such as `docs/`, or the name of a tool such as `notion` |
 | `tasks_at` | Where the tasks live: a file or a folder, or the name of a tool |
 | `memory` | `journal`, or the name of the tool that keeps the project's memory |
+| `wiki` | `none`, or `index-memory` and the id of the project's Documents Hub, where a copy of every document is kept for people to read. A state written before this key existed has none, which reads as `none` |
 | `observability` | `journal`, or the name of the tool that records the sessions |
 | `updated` | When the file was last saved, in UTC: `2026-10-09T15:30:00Z` |
 | `updated_by` | The agent that saved it: `Claude Code`, `Codex`, `Antigravity CLI` |
