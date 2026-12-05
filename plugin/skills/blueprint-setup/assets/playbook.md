@@ -24,8 +24,9 @@ Replace every {{placeholder}} and remove these comments. -->
 
 ## When the task is done
 
-1. Write the result in the spec's "How to test", set its situation to done,
-   and say it to whoever asked.
+1. Write the result in the spec's "How to test", set its situation to in
+   review, and say it to whoever asked. Never review your own task, and never
+   set it to done yourself: a reviewer that did not build it approves it first.
 2. Correct, in the same delivery, any document the task made untrue, and say
    which.
 3. Record the session in `.blueprint/journal/sessions/`.

@@ -29,7 +29,8 @@ answer, means the section is left out.
 - **Every agent that writes gets its own worktree and its own branch,** made
   from the up-to-date main branch, never from another agent's branch: that would
   tie two tasks that were meant to be independent. An agent that only reads,
-  such as a review or a search, needs no worktree.
+  such as a search, needs no worktree. A reviewer runs its tests on the branch
+  it reviews, in a worktree of its own, and commits nothing there.
 - **Tasks that share a file, a migration or an order are not parallel.** They
   are done one after another, in the plan's order.
 - **The worktrees live outside the project folder, or in a folder that git
@@ -87,7 +88,9 @@ integrates their branches. When people each start their own agent, whoever
 merges a branch into the main branch is the coordinator for that merge.
 
 1. **Integrate one branch at a time,** after its agent has finished and
-   reported. Conflicts are resolved in the main checkout, keeping both sides,
+   reported, and a reviewer that never saw how it was built approved it. Who
+   builds a task does not review it: the entry file's rule says how the
+   reviewer is started and what it gets. Conflicts are resolved in the main checkout, keeping both sides,
    and never by reverting another agent's lines.
 2. **Run the tests the work mode says** before merging, or before pushing or
    deploying.
@@ -118,10 +121,14 @@ They change it later by saying so.
 | Tests a worker runs before reporting | Every check the entry file lists | The fast checks (format, lint, types), its new tests, and the tests of what its change touches |
 | Tests the coordinator runs | Every check again, on each branch, before merging it | Every check once, on all the finished branches merged together, before pushing or deploying. A failure is traced to its branch by the area of the failing test |
 | What a worker reports | Complete | Short: what changed, the tests added, what ran and its result |
+| The review | Every check, and the reviewer's own tests | The fast checks, the delivery's tests, the reviewer's own tests, and the tests of what the change touches |
+| A small fix | Always a worker: the coordinator never writes code | The coordinator may make a fix of a few lines with a clear cause itself, test first, in files no worker has claimed. It is reviewed like any delivery |
+| A long script (a build, a release) | The coordinator may follow its output while it runs | It runs in the background, and the coordinator reads only the end of its log when it finishes |
 
 Full suits a data migration, security, a release, or a first pass in an area
-nobody has worked in. In both modes every change is proven by tests, and a
-check that could not be run is said, never counted as passed.
+nobody has worked in. In both modes every change is proven by tests, every
+task is reviewed by an agent that did not build it, and a check that could not
+be run is said, never counted as passed.
 
 ## Unattended runs
 

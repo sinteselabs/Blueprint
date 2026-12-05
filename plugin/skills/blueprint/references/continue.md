@@ -85,7 +85,9 @@ can leave a document saying something the code no longer does. The project
 check does not see that: it follows paths and ids, not what a document says.
 
 - **When a task is delivered,** its spec gets its result and how to test it,
-  and its situation becomes `done`. If the task changed something a document
+  and its situation becomes `in review`. It becomes `done` only after a
+  reviewer that never saw how it was built approves it, as the entry file's
+  rule on review says. If the task changed something a document
   states, such as a command, a field, a flow or a path, correct that part of
   that document in the same delivery, and say which. If the change was
   meant to change what the system does, it was not a task of the plan: it is a
