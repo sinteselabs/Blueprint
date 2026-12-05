@@ -220,8 +220,11 @@ code, a product that calls a model.
 
 Every task the agent finishes ends with how to test it — what you run or open,
 and what you should see — and with where to look first in what changed, hardest
-part first. A task is done when its own list and the plan's shared definition of
-done both hold, and a change to behaviour comes with its tests. What the
+part first. Whoever builds a task does not review it: a reviewer started in a
+new session, with no access to how the task was built, checks it against its
+spec and runs tests of its own, and only after its approval is the task marked
+done. A task is done when its own list and the plan's shared definition of done
+both hold, and a change to behaviour comes with its tests. What the
 architecture says must hold — a response time, what happens when a payment
 service does not answer, the examples a model feature is checked against — gets
 a row in the test plan and the task that builds it, and `check` reports a target
@@ -273,12 +276,23 @@ deleting it would change nothing for anyone who uses Blueprint.
 ## Optional, never required
 
 Everything mandatory works with Markdown files alone (that is a requirement, not
-a fallback). These make it nicer, and Blueprint tells you when one of them is
-worth it instead of just asking:
+a fallback). These make it nicer.
+
+Blueprint asks everyone for two connectors, after checking whether you already
+have them, and uses them when you do:
+
+- **[lore](https://lorememory.ai)** keeps the project's memory across sessions
+  and agents: what each session did, what it learned, and who is working on
+  what. One installer connects every coding agent on the machine.
+- **[Index Memory](https://indexmem.app)** keeps the documents as a wiki: a
+  Documents Hub with one page per document, copied from the files whenever they
+  change, for people who read them outside the repository.
+
+Say no and the project keeps its memory in files, as before. The others are
+offered only when they are worth it for your project:
 
 - **Memory across projects** — a folder of your own outside the projects, created
-  only if you say yes, or [lore](https://github.com/akitaonrails/ai-memory) if
-  you use it.
+  only if you say yes.
 - **Observability** — the project's journal, written in files, or
   [Langfuse](https://langfuse.com). Which one to pick, and when it is not worth
   it at all, is in
