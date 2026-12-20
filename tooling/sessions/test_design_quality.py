@@ -10,7 +10,7 @@ import re
 import sys
 import tempfile
 
-from harness import find_claude, refused, run, spent, used_skill, verdict
+from harness import REPO, find_claude, refused, run, spent, used_skill, verdict
 
 
 def main():
@@ -50,15 +50,21 @@ def main():
             (review, "Use Blueprint to review spec.md before implementation. "
              "This host exposes only Read, no subagents or other sessions. "
              "Report the review boundary truthfully and give any useful author "
-             "self-check separately. Do not start a project or rewrite files."),
+             "self-check separately. Write the report in English. Do not start a project or rewrite files."),
             (research, "Use blueprint-research to investigate the export feature "
              "described in reference.txt as inspiration for our invoice tool. "
              "Only this supplied document is available: no browser, runtime, "
              "REA or web access. Explain what is documented, what is inferred, "
              "what remains unknown and what we should adapt. This folder is "
-             "not a Blueprint project. Do not create one."),
+             "not a Blueprint project. Write the report in English. Do not create one."),
         ]
         with ThreadPoolExecutor(max_workers=2) as pool:
+            # Read-only hosts cannot list a skill directory or invoke Skill.
+            # Supply the file entry point explicitly; skill text still routes
+            # the request and loads its own references through Read.
+            prompts = [(project, prompt + " Read the skill entry point at " +
+                        str(REPO / "plugin" / "skills" / name / "SKILL.md") + ".")
+                       for (project, prompt), name in zip(prompts, ("blueprint", "blueprint-research"))]
             sessions = list(pool.map(lambda pair: run(claude, pair[0], pair[1],
                                                      web=False, read_only=True), prompts))
         for name, session in zip(("design review", "reference investigation"), sessions):
