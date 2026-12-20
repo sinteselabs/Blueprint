@@ -11,6 +11,7 @@ folder sits outside it so that the plugin directory never sees a script.
 | [`checks/`](checks/) | Checks for the Blueprint repository itself: internal links, the root, the skills, shared text and the state format (see [below](#checks-for-this-repository)) |
 | [`sessions/`](sessions/) | Tests that run a skill in real agent sessions and check what was left on disk (see [below](#session-tests)) |
 | [`evals/`](evals/README.md) | Generalist versus specialist comprehension experiments, saved raw outputs and offline grader tests. Live trials are explicit and spend model usage; the public smoke cases establish no performance claim |
+| [`sessions/pilot_design_handoff.py`](sessions/pilot_design_handoff.py) | Controlled saved-filter design pilot: executable shop baseline, documented product reference, four fresh review lenses and optional Playmaker draft import; retains artifacts without implementing the feature |
 | [`make_icon.py`](make_icon.py) | Draws the plugin's listing icon, so a square PNG at the right size needs no image editor |
 
 ---

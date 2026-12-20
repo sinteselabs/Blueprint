@@ -38,6 +38,11 @@ not become a completed comparison. Exit 0 means the experiment ran, not that
 specialists improved quality. Replay checks saved replies without spending
 another session.
 
+Usage-limit refusals count as unavailable even when the CLI exits 0. Failed,
+denied and refused attempts are retained under `unavailable_sessions`, outside
+candidate scores. Valid runs completed before an interruption remain in
+`records`; an incomplete comparison never becomes a complete one on replay.
+
 ## What the scores mean
 
 - **Seeded gap recall:** fraction of planted criterion-level gaps reported
@@ -75,3 +80,37 @@ benchmark. Redact client material before turning real failures into fixtures.
 
 Sources: [agent evaluations](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 and [EGM](https://github.com/google/elephant-goldfish-model).
+
+## Controlled design-to-handoff pilot
+
+`python tooling/sessions/pilot_design_handoff.py --folder .blueprint-eval/pilot-01`
+copies the runnable shop fixture into its own git root, runs its baseline tests,
+then plans saved catalog filters from a bounded brief and a dated paraphrase of
+Linear's official filter/view documentation. The author has only Read and
+returns proposed Markdown as structured data. The host validates the complete
+path allowlist before writing any documents, refusing existing files and paths
+outside the plan, research and task-spec locations. Four fresh read-only sessions
+review independent snapshots for comprehension, UX, architecture and readiness.
+The author conversation and journal are excluded. Raw sessions, input hashes,
+findings and explicit completion status are retained outside tracked files.
+Initialization failures and baseline, agent or import timeouts retain an
+incomplete result and available partial stdout/stderr. The retention directory
+must be writable; if it cannot be created, the runner reports that and stops.
+
+An optional `--playmaker PATH_TO_CLI` runs `board import` without `--write` to
+check a draft handoff against that installed working copy. It starts no workers
+and changes no Playmaker repository. The fixture git root must match before
+import, preventing a parent repository from supplying the wrong relative paths.
+The draft still needs resource ownership, gates and dependency reconciliation.
+
+This is a controlled planning pilot on executable fixture code, not a production
+deployment, implementation acceptance, live observation of Linear or a benchmark
+of specialist superiority. A successful run records `reviewed`, with findings
+awaiting source validation and resolution; it never turns findings into approval.
+
+For one adjudicated revision, use a new `--folder` with paired
+`--revise-from PREVIOUS_PROJECT` and `--feedback FEEDBACK.md`. The read-only
+author receives previous docs and source-validated corrections. The host checks
+that task paths and existing acceptance IDs survive. Reviewers receive only the
+new artifacts and canonical inputs, excluding previous docs and feedback.
+The runner does not automatically repeat rounds or approve unresolved findings.
