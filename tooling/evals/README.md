@@ -18,7 +18,7 @@ No model or network needed for grader regression tests:
 python tooling/evals/spec_quality.py --self-test
 ```
 
-The following spends the installed Claude Code account's usage (four sessions
+The following spends the installed Claude Code account's usage (eight sessions
 per trial). Results contain raw replies and must be saved outside versioned
 product files. Pick a new path; the runner refuses to replace an existing one.
 
@@ -58,7 +58,10 @@ truth of each paraphrase or question. A reviewer could quote the right criterion
 and ask the wrong question. Human adjudication remains pending until a person
 reads the saved replies and classifies disputed findings. Do not call this
 automated correctness, use it as a release threshold, or infer a general
-improvement from two public cases or one stochastic trial.
+improvement from these public cases or one stochastic trial. The staged-handoff
+pair covers evidence that needs a future task, incompatible boundary values and
+temporary assertions that a later task must replace. Its complete control names
+the evidence owner, conversion and preserved regression checks.
 
 ## Expanding the evaluation
 

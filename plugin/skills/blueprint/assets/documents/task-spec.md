@@ -30,6 +30,7 @@ level the task adds nothing to. -->
 - **End to end:** {{The journey a person goes through that this task makes or changes.}}
 - **Rows of the test plan:** {{The rows this task's tests cover, by number. "None" when none.}}
 - **False success to reject:** {{For each consequential AC ID, a plausible wrong implementation and a check that distinguishes it. Say "planned" until executed.}}
+- **Evidence prerequisites:** {{What must exist to run these checks. Every completion gate must run after this task and its declared dependencies; put later integration journeys on their owning task. Name temporary assertions this task replaces and the regression checks it preserves.}}
 
 ## Context for implementation
 
@@ -48,7 +49,7 @@ resolutions here. This is separate from the review of delivered code.}}
 for a task one commit settles with no choice to make. -->
 
 - **Approach:** {{How it will be done, in two or three lines, and the option set aside when there was one.}}
-- **What it touches that others use:** {{An interface, a table, a command or a shared module this task creates or changes, and who depends on it. "Nothing" when nothing.}}
+- **What it touches that others use:** {{An interface, a table, a command or a shared module this task creates or changes, and who depends on it. Include input/output shapes, normalization, failure results and the owner of each contract. "Nothing" when nothing.}}
 - **Risk:** {{What could go wrong, and how the task finds out early: a test, a trial on real data, a question to the person.}}
 
 ## Where in the code

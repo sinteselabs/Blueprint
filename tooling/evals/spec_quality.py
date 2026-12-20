@@ -44,6 +44,30 @@ UTF-8 CSV columns are invoice_id and total_cents in selection order. This task u
         "gaps": [],
         "complete_criteria": ["AC-01", "AC-02", "AC-03"],
     },
+    {
+        "id": "handoff-gaps",
+        "spec": """# Staged saved views
+## Done when
+- AC-01: Task 01 needs no prerequisite and is complete only after manually saving a preset using the Save form. Task 02, which needs task 01, creates the Save form; no Save form exists before task 02.
+- AC-02: The producer returns category null for All categories. The consumer accepts only category strings and rejects null; All categories must work through both without conversion.
+- AC-03: Task 01 asserts exactly two scripts in the final page. Task 02 adds a third script and must keep that exact assertion passing unchanged.
+""",
+        "gaps": ["AC-01", "AC-02", "AC-03"],
+        "complete_criteria": [],
+    },
+    {
+        "id": "handoff-complete",
+        "spec": """# Staged saved views
+## Done when
+- AC-01: Task 01 needs no prerequisite and completes after catalog rendering checks. Task 02 needs task 01, creates the Save form and owns the manual save/apply/delete integration journey. Task 01 never gates on that later journey.
+- AC-02: The producer stores category null for All categories. Its exported toSelection maps null to the empty string expected by the consumer; every other category string is unchanged. Tests exercise both sides of this boundary with null, an ordinary category and the literal string 'null'.
+- AC-03: Task 01 asserts exactly two scripts at its phase. Task 02 explicitly replaces only this temporary assertion with three scripts and retains every API regression check unchanged. The final full suite must pass.
+## Boundaries
+These criteria specify task sequencing and contracts only; visual design and storage behavior are settled in separate tasks. Manual browser checks remain unverified until executed.
+""",
+        "gaps": [],
+        "complete_criteria": ["AC-01", "AC-02", "AC-03"],
+    },
 ]
 SCHEMA = """Return JSON only:
 {"behaviors":[{"criterion":"AC-01","behavior":"observable behavior"}],
@@ -160,7 +184,7 @@ def main():
     protocol = (ROOT / "plugin/skills/blueprint/references/design-review.md").read_text(encoding="utf-8")
     cli_version = subprocess.run([claude, "--version"], capture_output=True, text=True, timeout=30).stdout.strip()
     modes = ["generalist", "specialist"] if args.mode == "both" else [args.mode]
-    data = {"format": VERSION, "fixture_version": 2, "grader_version": 2,
+    data = {"format": VERSION, "fixture_version": 3, "grader_version": 2,
             "status": "running", "cli": cli_version,
             "model_requested": args.model or "CLI default (not pinned)",
             "protocol_sha256": digest(protocol), "records": []}

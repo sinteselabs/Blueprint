@@ -64,6 +64,24 @@ record design review in the spec. Design review never replaces code review.
 
 ## Do acceptance checks discriminate?
 
+Trace each task from its declared prerequisites to its acceptance evidence.
+A task must be testable when those prerequisites are done: a control, module or
+manual journey created by a later task cannot be its completion gate. Put the
+later integration check on its owning task. Identify temporary assertions and
+the later task that replaces them, preserving unrelated regression checks.
+
+At each producer and consumer boundary, compare exact data shapes, normalized
+values, error results and ownership. Include rejected operations that refresh
+state, degraded storage, malformed inputs and recovery. A named function alone
+is not an interface contract. Derive action permissions from the displayed
+state, including failures, rather than from an earlier raw state.
+
+For interactive controls, specify feedback and focus after each activation
+method. An unchanged result count cannot announce a separate operation. Name
+the browser checks required to observe focus, events and announcements; a
+source-text assertion does not establish those runtime behaviors. Leave such
+evidence unverified until the stated check runs.
+
 For each consequential criterion, name a plausible wrong implementation and
 the check that rejects it: success without persistence, forbidden data hidden
 only in the UI, or a retry charged twice. If the proposed test passes both

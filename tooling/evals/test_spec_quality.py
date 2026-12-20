@@ -23,6 +23,13 @@ def report(case, gaps):
 
 
 class GraderTests(unittest.TestCase):
+    def test_staged_handoff_pair_has_grounded_labels_and_complete_control(self):
+        gaps, complete = CASES[2:]
+        self.assertEqual(gaps["id"], "handoff-gaps")
+        self.assertEqual(complete["id"], "handoff-complete")
+        self.assertEqual(grade(gaps, report(gaps, gaps["gaps"]))["hits"], 3)
+        self.assertEqual(grade(complete, report(complete, []))["false_positives"], 0)
+
     def test_finds_seeded_gaps_and_does_not_reward_duplicates(self):
         score = grade(CASES[0], report(CASES[0], ["AC-01", "AC-01", "AC-02"]))
         self.assertEqual((score["hits"], score["misses"]), (2, 0))
