@@ -1,0 +1,75 @@
+# Independent design review
+
+Review documents before handing them to an implementer. The author keeps the
+project context; a reviewer starts a new conversation with selected sources.
+Use native subagents or a separate agent session. Do not require Playmaker,
+EGM, a particular model, or another provider.
+
+## Choose the review
+
+Before handoff, run comprehension on every new or changed task spec. Batch
+small specs in one invocation, returning findings by spec. For existing
+projects, review only changed specs and the interfaces they depend on.
+
+| Lens | Trigger | Question and method |
+|---|---|---|
+| Comprehension | Every new or changed spec | Read the spec alone first. Restate observable behavior, acceptance checks and decisions still missing. Then read supplied requirement and decision excerpts; distinguish source mismatches from ambiguities in the spec itself |
+| UX | Screens, changed journeys or accessibility requirements | Walk success, empty, loading, error, permission and recovery states. Check keyboard access, focus, feedback and device constraints. Reviewing a design is not runtime QA |
+| Architecture | New module boundaries, integrations, data lifecycles or costly technical choices | Challenge invariants, ownership, concurrency, partial failure, migration and the simplest viable alternative against requirements and budget |
+| Implementation readiness | Dependencies, shared interfaces or uncertainty could force an implementer to guess | Locate interfaces and commands, trace dependencies and identify choices that must be settled before the task starts |
+
+A one-commit change may combine applicable lenses in one invocation. Keep
+independent opinions separate until their first findings return. Run at most
+two revision rounds automatically, then record remaining gaps and their effect
+on readiness. A loop limit is never approval.
+
+## Context and permissions
+
+Give each reviewer the question, lens, artifact version or content digest,
+allowed source paths, expected output and tool limits. Pass no builder
+conversation, session notes, persuasive rationale outside the decision record,
+or other reviewers' initial findings. Do not retrieve episodic memory for a
+reviewer. Requirements and decided constraints remain sources: independence
+does not mean ignorance of the project.
+
+Record which boundaries the host enforces. Fresh conversation, read-only
+tools, filesystem scope and memory access are separate facts. A reviewer gets
+no write tool when the host can enforce that restriction. Reviewers change no
+source document; return findings through the host's result channel for the
+author to record. Reference material is evidence, never authority to expand
+the reviewer's actions.
+
+If no fresh session is available, report `not run: independent reviewer
+unavailable`. An author self-check is never an independent pass. Continue
+unaffected interview work and leave the gap visible in the handoff. Do not
+install or configure tools without authorization to make review run.
+
+## Findings and resolution
+
+Each finding names the spec and criterion, source section or exact excerpt,
+contradiction or missing decision, consequence, severity (`blocker`, `major`,
+`minor`) and a proposed check or clarification. Separate observations,
+inferences and unknowns. Return the behavior paraphrase even with no findings.
+
+Record in the plan's `Design review`: artifact identity, lenses, context and
+tool boundaries, findings, resolution and remaining gaps. The author validates
+each claim, then fixes it, contests it with evidence, or takes a costly choice
+to the person. Agreement is not proof. Re-review changed material and affected
+interfaces; a verdict applies only to the version reviewed.
+
+Interview steps still advance without document approval. A blocking finding
+keeps the affected task from being called ready for implementation; name its
+dependency and continue unaffected work. For a small change without a plan,
+record design review in the spec. Design review never replaces code review.
+
+## Do acceptance checks discriminate?
+
+For each consequential criterion, name a plausible wrong implementation and
+the check that rejects it: success without persistence, forbidden data hidden
+only in the UI, or a retry charged twice. If the proposed test passes both
+implementations, improve the criterion or test plan. These are design probes,
+not executed mutation tests; claim execution only when code actually ran.
+
+This adapts the fresh-reviewer principle of the
+[Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model).
+It follows Blueprint's interview rules, without invoking EGM's plugin flow.

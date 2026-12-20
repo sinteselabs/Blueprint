@@ -70,6 +70,15 @@ names what it touches: the requirement, or the file. -->
 
 1. {{Task name}}: {{what it does, in one line}}. Needs: {{01-01, or nothing}}. Spec: `specs/{{01-01-task-name}}.md`
 
+## Design review
+
+{{Before implementation: artifact versions or content digests; reviewer lenses
+and context/tool boundaries; behavior paraphrase; criterion-linked findings
+with source evidence, severity and resolution. List ready, blocked and
+unreviewed tasks separately. A missing review is not a pass, and closing the
+interview does not declare every task ready. Keep previous reviews as history;
+identify which current inputs each verdict covers.}}
+
 ## What depends on people
 
 - {{What only the person can decide or do, and which task waits for it. "Nothing" when there is none.}}

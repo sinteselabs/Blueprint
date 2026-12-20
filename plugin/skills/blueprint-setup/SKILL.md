@@ -214,6 +214,14 @@ In this order, about ten lines:
 5. **The next thing:** the first task of the plan that is not done, by its
    number and its spec file, and that the person can say to start it.
 
+Before naming a task ready, read its design readiness and any unresolved
+design-review findings in the plan or spec. Select the first task whose
+dependencies and review permit implementation. Report blocked or unreviewed
+tasks, with what is missing; never turn a missing review into approval. Keep
+the existing task situation and state format. The spec's context section
+supplies source versions, scope, invariants and evidence expected from the
+executor; pass that section to a coordinator without copying session history.
+
 ## Never
 
 - Never touch anything outside the marks of the entry file.

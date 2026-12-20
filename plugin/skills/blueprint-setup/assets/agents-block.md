@@ -54,6 +54,13 @@ that replaces one changes its line here.
    does, what it does not do, and when it is done. **Say which task you are on,
    by its number and its name, before you start it** — the person has to be able
    to tell which one you chose without reading the plan again.
+   Check design readiness in the spec and the plan's design review. A blocked
+   task waits for its named dependency; an unreviewed one needs independent
+   design review before it is called ready. Older specs without a readiness
+   record have unverified readiness, not an implied pass. Use the spec's context
+   packet to read applicable sources and invariants, verify their versions, and
+   return evidence by acceptance ID. Do not send builder session history to an
+   independent reviewer. A packet never expands tool permissions.
    It is done when its spec's "Done when" and the plan's "Every task is done
    when" both hold. Run the tests before you say so: a check you could not run
    is said, never counted as passed. A task that adds or changes a command

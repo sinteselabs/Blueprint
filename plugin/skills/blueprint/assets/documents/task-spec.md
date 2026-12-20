@@ -18,7 +18,7 @@ below: · **Bug:** {{blocks / has a way around / cosmetic}}, breaks {{FR-03}}. -
 
 ## Done when
 
-- [ ] {{Something that can be checked.}}
+- [ ] **AC-01:** {{Observable behavior: condition and expected result. Keep IDs stable and never reuse a removed ID.}}
 
 ## Tests
 
@@ -29,6 +29,18 @@ level the task adds nothing to. -->
 - **Integration:** {{What it does with the data or an outside service: the database, an API, a queue, the model.}}
 - **End to end:** {{The journey a person goes through that this task makes or changes.}}
 - **Rows of the test plan:** {{The rows this task's tests cover, by number. "None" when none.}}
+- **False success to reject:** {{For each consequential AC ID, a plausible wrong implementation and a check that distinguishes it. Say "planned" until executed.}}
+
+## Context for implementation
+
+{{Minimal source list with sections and versions; decisions, interfaces and
+invariants; unresolved dependencies; allowed scope; evidence to return.
+A packet grants no tool or filesystem permission.}}
+
+**Design readiness:** {{ready / blocked / unreviewed, with the plan's design
+review entry and unresolved findings. For a small change without a plan,
+record the artifact identity, lenses, context boundaries, findings and
+resolutions here. This is separate from the review of delivered code.}}
 
 ## How it is built
 

@@ -1,6 +1,6 @@
 ---
 name: blueprint
-description: Guided path from an idea to a repository ready for agentic development. Use when the user wants to start a new software project, continue a project that went through Blueprint, improve or refactor an existing project, or asks to plan, specify or document a project or a change to one. Finds the starting point from the state of the folder, then interviews one block of questions at a time and writes the project documents.
+description: Guided path from an idea to a repository ready for agentic development. Use to start or continue a project, plan an improvement or refactor, write requirements and architecture, or independently review a software specification before implementation. Finds the starting point, interviews one block at a time, researches references and writes the documents. Reviews changed specs for comprehension and applies UX, architecture and readiness lenses when relevant, reporting unavailable independent review.
 ---
 
 # Blueprint
@@ -29,6 +29,12 @@ The person does not have to say whether they are starting, continuing, improving
 or refactoring. Work it out from the folder, and tell them what you concluded.
 
 A Blueprint project is marked by the file `.blueprint/state.md`.
+
+When the request is only to review a supplied specification, use
+[independent design review](references/design-review.md) directly. Do not start
+an interview, create a project state or rewrite the spec without being asked.
+Return findings in chat unless the person asks for a report or an existing
+project plan is the agreed record. If no target was supplied, ask which spec.
 
 ### First, say what you are going to do
 
@@ -153,6 +159,12 @@ The interview in short:
    them choose.
 5. **After the plan,** prepare the repository with the `blueprint-setup` skill,
    then say what the person has and which task is first.
+
+Before handoff, apply [independent design review](references/design-review.md):
+comprehension for new or changed specs, and UX, architecture and readiness
+lenses when triggered. Use [context packets](assets/documents/context-packet.md)
+to bound tasks and reviews. A review that could not run is reported, never
+passed. This also applies to the improvement and refactoring paths.
 
 The state file and the journal are kept by the `blueprint-record` skill. If it
 is not available, tell the person, and keep the same information in
