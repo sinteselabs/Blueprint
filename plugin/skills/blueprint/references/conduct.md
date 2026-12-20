@@ -88,6 +88,13 @@ research never holds the conversation.
 
 The person sees only the recommendation and its reason. The rest is in the document.
 
+When the person names a product as inspiration, ask the research skill to
+investigate the relevant feature and journey. Keep observed behavior separate
+from inferred mechanisms and unknowns; propose requirements only when findings
+serve this project's goal. Reference research can inform scope and UX before
+a technical choice exists. Never imply an app was inspected when only its
+documentation was read.
+
 If that skill is not available, say so, and research by the same standard:
 
 <!-- shared: research-standard -->
