@@ -10,6 +10,7 @@ folder sits outside it so that the plugin directory never sees a script.
 |---|---|
 | [`checks/`](checks/) | Checks for the Blueprint repository itself: internal links, the root, the skills, shared text and the state format (see [below](#checks-for-this-repository)) |
 | [`sessions/`](sessions/) | Tests that run a skill in real agent sessions and check what was left on disk (see [below](#session-tests)) |
+| [`evals/`](evals/README.md) | Generalist versus specialist comprehension experiments, saved raw outputs and offline grader tests. Live trials are explicit and spend model usage; the public smoke cases establish no performance claim |
 | [`make_icon.py`](make_icon.py) | Draws the plugin's listing icon, so a square PNG at the right size needs no image editor |
 
 ---
@@ -90,6 +91,7 @@ then check the files the sessions left.
 
 | Test | What it shows | Run |
 |---|---|---|
+| [`sessions/test_design_quality.py`](sessions/test_design_quality.py) | Read-only sessions report unavailable independent review, find a contradictory spec without starting a project, and investigate a supplied reference without treating an embedded instruction as evidence of runtime verification | `python tooling/sessions/test_design_quality.py` |
 | [`sessions/test_record_skill.py`](sessions/test_record_skill.py) | The record skill creates a state that passes `check_state.py`, updates it in a second session, records a decision, writes the session record when the session is ending and says why it writes none when it is not, keeps a pasted key out of every file, and writes nothing outside the project | `python tooling/sessions/test_record_skill.py` |
 | [`sessions/test_entry_skill.py`](sessions/test_entry_skill.py) | The blueprint skill finds the starting point in five situations (an empty folder, a folder with a state, a folder with code, a similar project in the next folder, and no access to the folders around), says it is going to look before it looks outside the project, goes on without asking again when the person asked for what the folder shows, asks when there is something to choose or when it cannot look, and creates nothing before the person answers | `python tooling/sessions/test_entry_skill.py` |
 | [`sessions/test_start_interview.py`](sessions/test_start_interview.py) | A whole interview of a new project, in one session of several turns with a scripted person who never approves a document: the state passes `check_state.py` with the steps closed, the six fixed documents are ready, in the person's language and free of template leftovers, the plan has a spec per task that says how to test it, and every message opened with where the conversation was | `python tooling/sessions/test_start_interview.py` |

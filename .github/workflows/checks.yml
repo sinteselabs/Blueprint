@@ -40,6 +40,7 @@ jobs:
       - run: python tooling/checks/check_shared_text.py
       - run: python tooling/checks/check_state.py
       - run: python tooling/checks/test_checks.py
+      - run: python tooling/evals/spec_quality.py --self-test
 
   package:
     name: what the package would ship
