@@ -16,7 +16,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tooling" / "sessions"))
-from harness import find_claude, run  # noqa: E402
+from harness import find_claude, refused, run  # noqa: E402
 
 VERSION = 1
 CASES = [
@@ -179,15 +179,17 @@ def main():
                             prompt += "Use the comprehension lens only; you are the fresh reviewer, not the coordinator.\n" + protocol + "\n"
                         prompt += SCHEMA
                         session = run(claude, project, prompt, web=False, plugin=False, model=args.model or "", read_only=True)
-                        data["records"].append({"mode": mode, "trial": trial + 1, "case": case,
-                                                 "spec_sha256": digest(case["spec"]),
-                                                 "prompt_sha256": digest(prompt), "session": asdict(session)})
-                        args.save.write_text(json.dumps(data, indent=2), encoding="utf-8")
-                        if session.code != 0 or session.denied:
+                        record = {"mode": mode, "trial": trial + 1, "case": case,
+                                  "spec_sha256": digest(case["spec"]),
+                                  "prompt_sha256": digest(prompt), "session": asdict(session)}
+                        if session.code != 0 or session.denied or refused(session):
                             data["status"] = "unavailable"
+                            data.setdefault("unavailable_sessions", []).append(record)
                             args.save.write_text(json.dumps(data, indent=2), encoding="utf-8")
-                            print("Session failed or a tool was denied; partial results saved, comparison incomplete.")
+                            print("Session failed, reached its limit or a tool was denied; partial results saved, comparison incomplete.")
                             return 2
+                        data["records"].append(record)
+                        args.save.write_text(json.dumps(data, indent=2), encoding="utf-8")
     except (subprocess.TimeoutExpired, OSError) as error:
         data["status"] = "unavailable"
         args.save.write_text(json.dumps(data, indent=2), encoding="utf-8")

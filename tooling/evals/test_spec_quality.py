@@ -1,9 +1,16 @@
 """Exercise the grader with grounded, misleading and malformed reports."""
 
 import json
+from contextlib import redirect_stdout
+import io
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
-from spec_quality import CASES, grade, summarize
+from spec_quality import CASES, grade, main, summarize
+from harness import Session
 
 
 def report(case, gaps):
@@ -48,6 +55,43 @@ class GraderTests(unittest.TestCase):
         summary = summarize([{"mode": "specialist", "case": CASES[0], "session": session}])["specialist"]
         self.assertEqual(summary["invalid"], 1)
         self.assertEqual(summary["seeded_gap_recall"], 0)
+
+
+class AvailabilityTests(unittest.TestCase):
+    def test_refused_zero_exit_is_not_a_completed_experiment(self):
+        with tempfile.TemporaryDirectory() as folder:
+            destination = Path(folder) / "result.json"
+            with patch("sys.argv", ["spec_quality.py", "--run", "--save", str(destination)]), \
+                 patch("spec_quality.find_claude", return_value="test-cli"), \
+                 patch("spec_quality.subprocess.run", return_value=SimpleNamespace(stdout="test-cli 1")), \
+                 patch("spec_quality.run", return_value=Session(0, "You have reached your usage limit")) as launch, \
+                 redirect_stdout(io.StringIO()):
+                result = main()
+            saved = json.loads(destination.read_text(encoding="utf-8"))
+            self.assertEqual(result, 2)
+            self.assertEqual(saved["status"], "unavailable")
+            self.assertEqual(saved["records"], [])
+            self.assertEqual(launch.call_count, 1)
+            self.assertIn("usage limit", saved["unavailable_sessions"][0]["session"]["reply"])
+
+    def test_partial_success_survives_refusal_and_replay_stays_incomplete(self):
+        with tempfile.TemporaryDirectory() as folder:
+            destination = Path(folder) / "result.json"
+            attempts = [Session(0, report(CASES[0], ["AC-01", "AC-02"])),
+                        Session(0, "Session limit reached")]
+            with patch("sys.argv", ["spec_quality.py", "--run", "--save", str(destination)]), \
+                 patch("spec_quality.find_claude", return_value="test-cli"), \
+                 patch("spec_quality.subprocess.run", return_value=SimpleNamespace(stdout="test-cli 1")), \
+                 patch("spec_quality.run", side_effect=attempts), redirect_stdout(io.StringIO()):
+                self.assertEqual(main(), 2)
+            saved = json.loads(destination.read_text(encoding="utf-8"))
+            self.assertEqual(len(saved["records"]), 1)
+            self.assertEqual(len(saved["unavailable_sessions"]), 1)
+            self.assertEqual(summarize(saved["records"])["generalist"]["invalid"], 0)
+            output = io.StringIO()
+            with patch("sys.argv", ["spec_quality.py", "--replay", str(destination)]), redirect_stdout(output):
+                self.assertEqual(main(), 2)
+            self.assertEqual(json.loads(output.getvalue())["status"], "unavailable")
 
 
 if __name__ == "__main__":
