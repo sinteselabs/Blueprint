@@ -28,3 +28,6 @@ Thumbs.db
 __pycache__/
 *.pyc
 *.log
+
+# Local evaluation transcripts and model metadata.
+.blueprint-eval/

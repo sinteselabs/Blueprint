@@ -40,6 +40,7 @@ jobs:
       - run: python tooling/checks/check_shared_text.py
       - run: python tooling/checks/check_state.py
       - run: python tooling/checks/test_checks.py
+      - run: python tooling/evals/spec_quality.py --self-test
 
   package:
     name: what the package would ship
@@ -59,5 +60,5 @@ jobs:
             const files = JSON.parse(require("fs").readFileSync("packed.json", "utf8"))[0].files.map((f) => f.path);
             const missing = ["cli/blueprint.js", "plugin/skills/blueprint/SKILL.md", "cli/engine/check.js", "LICENSE"].filter((p) => !files.includes(p));
             if (missing.length) { console.error("the package would not carry: " + missing.join(", ")); process.exit(1); }
-            console.log(files.length + " files, with the seven skills and the CLI");
+            console.log(files.length + " files, with the eight skills and the CLI");
           '

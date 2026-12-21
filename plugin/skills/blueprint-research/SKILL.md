@@ -1,6 +1,6 @@
 ---
 name: blueprint-research
-description: Standard research process for a project decision. Use when something needs researching before deciding, such as similar tools, a tech stack, hosting, pricing or known limits, or when the user asks for help thinking through a choice. Reads dated sources, compares the options against the criteria the user declared, and returns one recommendation with a one-line reason.
+description: Research for a project decision or product reference. Use before choosing a stack, hosting, pricing or limits, when the user asks for help thinking through a choice, or when an existing tool or feature should inform requirements. Reads dated sources and compares against declared criteria. Reference investigations distinguish observations, inferences and unknowns, optionally use REA for artifact or runtime evidence, and recommend what to adapt.
 ---
 
 # Blueprint: research
@@ -11,6 +11,16 @@ and on its own, in any folder.
 
 Research informs a choice. It does not make it: a decision that is costly to
 undo belongs to the person.
+
+## Product references
+
+When researching an existing tool or feature as inspiration, use
+[reference investigation](references/reference-investigation.md). It produces
+observations, inferences, unknowns and a recommendation for this project's
+requirements, rather than forcing the question into a hosting comparison.
+REA is optional and used only for artifact or runtime questions. The standard
+below applies to decision research; the reference path keeps dated sources,
+declared limits and the distinction between research and a chosen decision.
 
 ## How to talk
 
@@ -46,6 +56,11 @@ If you cannot tell what is being chosen, ask the person that, and only that,
 before you research.
 
 ## 2. The criteria
+
+First try to read `.blueprint/state.md` with the available file tools. A denied
+shell listing does not establish that no project exists. If the state cannot
+be read, report that boundary and use the conversation's criteria; do not
+silently treat an unreadable project as a folder outside Blueprint.
 
 Look for them in this order, and stop at the first that has any:
 

@@ -291,6 +291,12 @@ next session reads.
 
 ## When the change is delivered
 
+Before handing a changed spec to development, apply
+[independent design review](design-review.md) and prepare its
+[context packet](../assets/documents/context-packet.md). For a small change,
+keep both as sections of the spec; do not create a plan just to hold a review.
+Report blocked or unreviewed tasks without holding unaffected work.
+
 When the tasks of the change are done:
 
 1. Update the parts the change affected in the documents that already existed,

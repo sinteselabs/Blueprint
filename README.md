@@ -54,12 +54,18 @@ use:
   have to read.
 - **It leaves the repository ready**, so the next session — any session, any
   agent — opens the folder and knows what to do.
+- **It reviews the design before implementation.** Fresh reviewers check new
+  specs for missing decisions, with UX, architecture and readiness lenses when
+  relevant. A review that could not run stays visible as unreviewed.
+- **It investigates product references.** Observations, inferred mechanisms
+  and unknowns stay separate; optional REA tools support artifact and runtime
+  questions. Findings become requirements only when they fit your project.
 - **Nothing is mandatory but files.** No server, no account, no model of ours.
   Your project never leaves your machine because of Blueprint.
 
 ## Works with any agent
 
-Blueprint is Markdown. The method lives in seven folders in the open
+Blueprint is Markdown. The method lives in eight folders in the open
 [Agent Skills](https://agentskills.io) format, which is a filename convention
 and plain text — no SDK, no API, no model of its own. Any coding agent that
 reads skills can run it, whatever LLM is behind it.
@@ -80,7 +86,7 @@ Windows, macOS and Linux, tested on all three with Node 22 and 24.
          YOU                              what you say, in your own words
           │
           v
-    YOUR CODING AGENT  ◄──────  the seven Blueprint skills
+    YOUR CODING AGENT  ◄──────  the eight Blueprint skills
           │
           │  one block of questions at a time, research in between
           v

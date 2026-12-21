@@ -154,6 +154,12 @@ guess, each part only when the project has it:
 - what it costs to run, when something generates cost or the person declared a
   budget.
 
+When the product calls a model, complete the AI features document's approach,
+evaluation and context/action boundaries. Compare deterministic code, one call,
+workflows and agents where applicable; a model call is not a reason to add an
+autonomous loop. Connect quality and cost thresholds to the test plan and
+record how model, prompt, tool or retrieval changes are evaluated and undone.
+
 This is deduced, not asked. Only two kinds of question come out of it: what the
 user sees when something fails, asked as a refinement question when the person
 did not say it, and a new costly decision, asked as one.
@@ -203,6 +209,18 @@ it in its spec's Tests line, and the row names the task.
 Each task names the tasks it needs, and fits in one delivery someone can review
 in one sitting. A task that will not fit is split while planning, not during
 delivery. A task with a choice in it gets the spec's "How it is built".
+
+Give acceptance criteria stable IDs within their task (AC-01, AC-02). Keep IDs
+when wording changes and never reuse a removed ID. For each consequential
+criterion, name a plausible wrong implementation and the check that rejects it;
+mark the check as planned until executed.
+
+Before handoff, run [independent design review](design-review.md), record it
+in the plan, and prepare each task's
+[context packet](../assets/documents/context-packet.md). Missing review or
+unresolved blockers leave affected tasks explicitly not ready. Report this
+separately from the step's `closed` situation, which means document completion,
+and continue interview work without waiting for document approval.
 
 Documents: `plan`, one spec per task, and `test-plan` when the project has
 one. The step closes when

@@ -42,3 +42,35 @@ costly to undo is confirmed by a person: {{which decisions those are here.}}
 ## What is left out
 
 - {{What the model deliberately does not do in this product, and why.}}
+
+## Why this approach
+
+{{For each feature, compare deterministic code, one model call, a workflow and
+an autonomous agent as applicable. Choose the simplest approach that meets the
+task. State the evidence and what would change the choice. Calling a model
+does not itself justify an agent.}}
+
+## Evaluation and changes
+
+| Feature and criterion | Cases and expected outcome | Judge and limits | Release threshold |
+|---|---|---|---|
+| {{AI-01, criterion ID}} | {{Representative, difficult, adversarial and abstention cases; dataset origin and permission; versioned development and held-out sets}} | {{Deterministic checks first; rubric and human calibration for judgment; blind spots and false positives}} | {{Quality target, cost and latency limits; repeat count and how variation is reported}} |
+
+{{Compare the current version and a simpler baseline on the same cases. Record
+model, prompt, tool, retrieval and dataset versions. Keep held-out cases out of
+tuning and candidate context. Review disputed evaluator judgments. A planned
+evaluation is not a measured result. Specify what blocks rollout, who decides
+and how to restore the last version.}}
+
+## Context, memory and actions
+
+<!-- Keep only applicable rows. Do not add tools or memory to a stateless
+feature just to fill the template. -->
+
+| Boundary | Contract |
+|---|---|
+| Context | {{Sources, freshness, retrieval limits, provenance and treatment of embedded instructions as untrusted data}} |
+| Memory | {{What persists, purpose, user/tenant scope, correction, deletion and retention. "None" when stateless}} |
+| Tools | {{Allowed actions, least permissions, side effects, retry/idempotency rules and actions needing confirmation}} |
+| Uncertainty | {{When to answer, ask, abstain or hand over; what the person sees and how results are corrected}} |
+| Runtime limits | {{Time, calls, cost and loop limits; behavior on quota, timeout, partial completion and unavailable dependencies}} |

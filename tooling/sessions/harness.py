@@ -37,21 +37,30 @@ class Session:
     cost: float = 0.0  # what Claude Code reports, in dollars at API prices: for a resumed session, the whole session so far
     seconds: float = 0.0
     denied: list[str] = field(default_factory=list)  # the tools the agent called and was refused, in order
+    models: list[str] = field(default_factory=list)  # observed, not inferred from a CLI default
 
 
 def find_claude() -> str | None:
     return shutil.which("claude")
 
 
-def run(claude: str, project: Path, prompt: str, allow_folders: tuple[Path, ...] = (), timeout: int = 900, resume: str = "", keep: bool = False, web: bool = True, plugin: bool = True, extra_tools: tuple[str, ...] = ()) -> Session:
+def run(claude: str, project: Path, prompt: str, allow_folders: tuple[Path, ...] = (), timeout: int = 900, resume: str = "", keep: bool = False, web: bool = True, plugin: bool = True, extra_tools: tuple[str, ...] = (), model: str = "", read_only: bool = False) -> Session:
     """Runs one turn in `project` with `prompt` and returns what the agent said and did, in order.
 
     With `keep`, Claude Code keeps the session, so a later call can pass its id in `resume` and go on from it.
     With `web` on, the agent may search and fetch pages. With it off, it cannot, which is cheaper and tests what it does then.
     With `plugin` off, this repository is not loaded: a bare agent, which is what a person has when they open a prepared project without Blueprint installed.
     `extra_tools` widens what the session may call, for a skill that carries a script: without it the agent cannot run one.
+    `model` selects a CLI model explicitly. `read_only` restricts the tool set
+    to Read for synthetic review evals, regardless of extra_tools or web.
     """
     command = [claude, "-p", "--strict-mcp-config"]
+    if model:
+        command += ["--model", model]
+    if read_only:
+        # An eval reviewer can read its synthetic spec but cannot run a shell,
+        # write reports, spawn other agents or call account connectors.
+        command += ["--tools", "Read"]
     if plugin:
         command += ["--plugin-dir", str(REPO / "plugin"), "--add-dir", str(REPO / "plugin" / "skills")]
     if resume:
@@ -59,7 +68,7 @@ def run(claude: str, project: Path, prompt: str, allow_folders: tuple[Path, ...]
     for folder in allow_folders:
         command += ["--add-dir", str(folder)]
     command += [
-        "--settings", FENCE, "--permission-mode", "acceptEdits", "--allowedTools", *TOOLS, *extra_tools, *(WEB if web else ()),
+        "--settings", FENCE, "--permission-mode", "acceptEdits", "--allowedTools", *(["Read"] if read_only else [*TOOLS, *extra_tools, *(WEB if web else ())]),
         "--output-format", "stream-json", "--verbose",
     ]
     if not (keep or resume):
@@ -79,12 +88,18 @@ def run(claude: str, project: Path, prompt: str, allow_folders: tuple[Path, ...]
         if event.get("session_id"):
             session.session_id = str(event["session_id"])
         if event.get("type") == "assistant":
+            model_id = (event.get("message") or {}).get("model")
+            if isinstance(model_id, str) and model_id not in session.models:
+                session.models.append(model_id)
             for block in (event.get("message") or {}).get("content") or []:
                 if block.get("type") == "text" and block.get("text", "").strip():
                     session.steps.append(("text", block["text"].strip()))
                 elif block.get("type") == "tool_use":
                     session.steps.append(("tool", f"{block.get('name')} {json.dumps(block.get('input'), ensure_ascii=False)}"))
         elif event.get("type") == "result":
+            for model_id in event.get("modelUsage", {}):
+                if model_id not in session.models:
+                    session.models.append(model_id)
             session.reply = str(event.get("result") or "").strip()
             session.cost = float(event.get("total_cost_usd") or 0)
             session.seconds = float(event.get("duration_ms") or 0) / 1000
