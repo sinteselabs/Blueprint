@@ -6,12 +6,17 @@ never loads or runs any of it, nothing here is copied into a project, and the
 npm package does not carry it. The plugin is the `plugin/` folder, and this
 folder sits outside it so that the plugin directory never sees a script.
 
+The [language assessment](language-choice.md) explains why the CLI remains in
+Node and repository tooling in Python, with current measurements and the
+conditions that would justify a bounded Rust prototype.
+
 | Tool | Job |
 |---|---|
 | [`checks/`](checks/) | Checks for the Blueprint repository itself: internal links, the root, the skills, shared text and the state format (see [below](#checks-for-this-repository)) |
 | [`sessions/`](sessions/) | Tests that run a skill in real agent sessions and check what was left on disk (see [below](#session-tests)) |
 | [`evals/`](evals/README.md) | Generalist versus specialist comprehension experiments, saved raw outputs and offline grader tests. Live trials are explicit and spend model usage; the public smoke cases establish no performance claim |
 | [`sessions/pilot_design_handoff.py`](sessions/pilot_design_handoff.py) | Controlled saved-filter design pilot: executable shop baseline, documented product reference, four fresh review lenses and optional Playmaker draft import; retains artifacts without implementing the feature |
+| [`sessions/test_design_security.py`](sessions/test_design_security.py) | Real Read-only synthetic design/security handoffs, with retained boundary and routing evidence; no companion, browser or assessment target is executed |
 | [`make_icon.py`](make_icon.py) | Draws the plugin's listing icon, so a square PNG at the right size needs no image editor |
 
 ---
