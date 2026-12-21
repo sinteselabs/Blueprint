@@ -36,6 +36,16 @@ people read it. Mark what can be tapped or typed.}}
 **When they may not see it,** when not everyone may: {{what someone without the right sees instead.}}
 **Without a connection,** when it has to work offline or on a weak one: {{what still works, and what happens to what they did once it is back.}}
 
+### Interaction and recovery
+
+| Reachable state and trigger | Available actions and retained input | Focus and feedback | Acceptance evidence |
+|---|---|---|---|
+| {{Loading, validation, success, failure or denied access}} | {{What stays usable and what is preserved or discarded}} | {{Destination after each activation method; visible message and announcement}} | {{Criterion ID, owning task and check; planned until run}} |
+
+**Layout variations:** {{Content order and navigation at supported widths,
+long/localized content and zoom; RTL when required. Refer to the design source
+for tokens and styling instead of copying them here.}}
+
 ## How people move between the screens
 
 ```

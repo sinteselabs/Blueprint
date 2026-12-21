@@ -12,6 +12,12 @@ plan and where to record, without anyone explaining it again.
 This skill writes inside the project folder only, and it never installs a tool
 on the person's machine.
 
+When a project has chosen design, browser or security companions, use
+[optional specialists](references/optional-specialists.md) to register verified
+capabilities, source precedence and evidence contracts. Do not install tools or
+run assessments as part of setup. An unavailable companion leaves planning in
+Markdown and the affected runtime evidence explicitly unverified.
+
 ## How to talk
 
 - Answer in the person's language, in plain words.

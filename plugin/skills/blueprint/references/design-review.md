@@ -14,14 +14,22 @@ projects, review only changed specs and the interfaces they depend on.
 | Lens | Trigger | Question and method |
 |---|---|---|
 | Comprehension | Every new or changed spec | Read the spec alone first. Restate observable behavior, acceptance checks and decisions still missing. Then read supplied requirement and decision excerpts; distinguish source mismatches from ambiguities in the spec itself |
-| UX | Screens, changed journeys or accessibility requirements | Walk success, empty, loading, error, permission and recovery states. Check keyboard access, focus, feedback and device constraints. Reviewing a design is not runtime QA |
+| Visual design | New screens, visual direction or changes to a design system | Check hierarchy, composition, typography, semantic tokens and component consistency against audience, content, brand and performance constraints; use [visual design](visual-design.md) |
+| UX/accessibility | Screens, changed journeys or accessibility requirements | Walk success, empty, loading, error, permission and recovery states. Check keyboard access, focus, feedback, reflow and alternative inputs against the declared accessibility scope. Reviewing a design is not runtime QA |
 | Architecture | New module boundaries, integrations, data lifecycles or costly technical choices | Challenge invariants, ownership, concurrency, partial failure, migration and the simplest viable alternative against requirements and budget |
+| Security | Identity, authorization, shared data, uploads, external requests or privileged/model actions | Trace trust boundaries, enforcement and denied behavior; challenge source-supported candidates and record uncertainty using [security review](security-review.md). No scan or active test is implied |
 | Implementation readiness | Dependencies, shared interfaces or uncertainty could force an implementer to guess | Locate interfaces and commands, trace dependencies and identify choices that must be settled before the task starts |
 
 A one-commit change may combine applicable lenses in one invocation. Keep
 independent opinions separate until their first findings return. Run at most
 two revision rounds automatically, then record remaining gaps and their effect
 on readiness. A loop limit is never approval.
+
+Honor the declared scope and supporting contracts. Do not reopen settled
+requirements or classify optional visual preferences as defects. Name a missing
+source when it prevents a conclusion rather than inventing a project-wide rule.
+Browser QA later observes implementation behavior; it is separate from these
+design lenses and requires its own target, actions and evidence.
 
 ## Context and permissions
 

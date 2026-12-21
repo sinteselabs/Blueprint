@@ -1,6 +1,6 @@
 ---
 name: blueprint
-description: Guided path from an idea to a repository ready for agentic development. Use to start or continue a project, plan an improvement or refactor, write requirements and architecture, or independently review a software specification before implementation. Finds the starting point, interviews one block at a time, researches references and writes the documents. Reviews changed specs for comprehension and applies UX, architecture and readiness lenses when relevant, reporting unavailable independent review.
+description: Guided path from an idea to a repository ready for agentic development. Use to start or continue a project, plan an improvement or refactor, write requirements and architecture, or review a software specification before implementation. Interviews one block at a time, researches references and specifies visual systems, interactions and security boundaries when relevant. Reviews changed specs for comprehension, visual design, UX/accessibility, architecture, security and readiness, reporting unavailable independent review.
 ---
 
 # Blueprint
@@ -35,6 +35,12 @@ When the request is only to review a supplied specification, use
 an interview, create a project state or rewrite the spec without being asked.
 Return findings in chat unless the person asks for a report or an existing
 project plan is the agreed record. If no target was supplied, ask which spec.
+
+For screens or a redesign, use [visual and interaction design](references/visual-design.md)
+to specify direction, canonical tokens, component states and verification.
+For changes across trust boundaries, use [security review](references/security-review.md).
+These guides apply to the new-project and change paths; neither starts browser
+QA, installs a companion or authorizes a scan.
 
 ### First, say what you are going to do
 
@@ -161,7 +167,8 @@ The interview in short:
    then say what the person has and which task is first.
 
 Before handoff, apply [independent design review](references/design-review.md):
-comprehension for new or changed specs, and UX, architecture and readiness
+comprehension for new or changed specs, and visual, UX/accessibility,
+architecture, security and readiness
 lenses when triggered. Use [context packets](assets/documents/context-packet.md)
 to bound tasks and reviews. A review that could not run is reported, never
 passed. This also applies to the improvement and refactoring paths.

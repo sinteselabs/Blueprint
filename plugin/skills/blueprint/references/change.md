@@ -297,6 +297,12 @@ Before handing a changed spec to development, apply
 keep both as sections of the spec; do not create a plan just to hold a review.
 Report blocked or unreviewed tasks without holding unaffected work.
 
+Screen and design-system changes use [visual design](visual-design.md), keeping
+existing tokens and components authoritative. Changes across trust boundaries
+use [security review](security-review.md). Record only affected contracts and
+checks; optional companion output never overrides project rules or authorizes
+runtime testing.
+
 When the tasks of the change are done:
 
 1. Update the parts the change affected in the documents that already existed,

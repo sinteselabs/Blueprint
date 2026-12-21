@@ -13,6 +13,7 @@ canonical documents instead of copying their full contents. -->
 - **Unknowns and dependencies:** {{Unresolved choices and the work they block.}}
 - **Context boundary:** {{Builder or independent reviewer; enforced, unavailable or unverified conversation, filesystem, tool and memory boundaries. Comprehension reads the spec alone before supporting sources.}}
 - **Return:** {{Behavior paraphrase or result, criterion-linked evidence, findings, assumptions, unverified items and artifact identity.}}
+- **Specialist evidence, when applicable:** {{Visual/UX design review, source analysis or runtime QA; actual tool/version, authorized scope, coverage and limits. Separate planned checks, source-supported claims and runtime observations.}}
 
 Reassess affected findings and acceptance evidence when an input changes.
 Exclude secrets, unrelated personal data and builder session history from

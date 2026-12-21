@@ -14,6 +14,10 @@ undo belongs to the person.
 
 ## Product references
 
+For visual direction, tokens, typography, layout or interaction patterns, use
+[design intelligence](references/design-intelligence.md). It checks existing
+design sources and constraints before consulting optional catalogs or tools.
+
 When researching an existing tool or feature as inspiration, use
 [reference investigation](references/reference-investigation.md). It produces
 observations, inferences, unknowns and a recommendation for this project's
