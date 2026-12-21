@@ -79,8 +79,10 @@ enforces whatever tool and filesystem boundaries it supports.
 | Review lens | What it checks | When |
 |---|---|---|
 | Comprehension | Restates the behavior, finds contradictions and missing decisions, then compares supporting requirements | Every new or changed spec |
-| UX | Success, loading, empty, error and recovery states; keyboard access, focus and feedback | Screens and changed journeys |
+| Visual design | Hierarchy, typography, composition, tokens and consistency with brand and content | New screens or changes to the visual system |
+| UX/accessibility | Success, loading, empty, error and recovery states; keyboard access, focus, feedback and alternative inputs | Screens and changed journeys |
 | Architecture | Module boundaries, ownership, data lifecycle, concurrency and partial failure against scope and budget | Architectural choices and integrations |
+| Security | Trust boundaries, server-side authorization, protected data, denied behavior and evidence limits | Identity, shared data, external inputs or privileged actions |
 | Implementation readiness | Prerequisites, shared contracts, commands and evidence available at each task's phase | Dependencies or uncertainty could force a guess |
 
 Each finding needs a source, consequence and proposed check. The author
@@ -281,6 +283,17 @@ code, a product that calls a model.
 | The plan, one spec per task | AI features of the product |
 | A roadmap of the code, so an agent reads only the area of its task | Test plan, playbooks per role |
 
+For screens, the design contract covers audience and visual direction, canonical
+tokens, component states, responsive layouts, themes, motion, asset provenance
+and accessibility scope. Each consequential rule names the evidence that can
+observe it. Visual review and UX/accessibility review precede implementation;
+browser QA later verifies the working journey.
+
+For trust boundaries, the architecture names actors, protected resources,
+enforcement points, denied behavior and negative checks. Security review
+distinguishes design concerns, source-supported findings, runtime observations
+and untested paths. An optional scanner is never a security guarantee.
+
 Task specs include stable acceptance IDs, false-success probes, evidence
 prerequisites and implementation context. Design review findings and readiness
 live in the plan, or in the spec for a small change.
@@ -358,10 +371,19 @@ These sources inform specific parts of Blueprint:
 | [REA](https://github.com/morluto/rea) | Optional artifact and runtime investigation for product-reference questions that documentation and source cannot answer. Availability and coverage must be checked before claiming inspection |
 | [Anthropic's agent evaluation guidance](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) | Explicit cases, grading limits and retained execution evidence. Blueprint's own experiments compare reviews against a generalist baseline |
 | [Agent Skills](https://agentskills.io) | Portable instructions, references and templates that coding agents can read |
+| [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Optional design recommendations and token guidance, checked against the existing brand, stack and canonical design sources |
+| [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills) | Discovery of selected specialists, after checking each skill's source, license, capabilities and scope |
+| [OpenHack](https://github.com/openhackai/OpenHack) | Evidence-based security review and independent challenge of candidate findings; optional external implementation analysis |
 
 EGM and Antigravity are not required dependencies. REA is optional. Blueprint
 provides the planning and review method; execution sessions, scheduling and
 runtime permissions belong to the host or orchestrator you use.
+
+UI/UX Pro Max, catalog skills and OpenHack are also optional external
+companions. Blueprint does not bundle their scripts, datasets or runtimes and
+does not install them during setup. Its guides register chosen capabilities,
+design-source precedence and task-scoped evidence. Source analysis and active
+testing have separate authorization boundaries.
 
 The repository's [evaluation tooling](tooling/evals/README.md) retains prompts,
 source hashes, model identifiers when reported, replies, time and cost.
@@ -407,6 +429,10 @@ offered only when they are worth it for your project:
 | The anchor convention: a requirement's id in the code | [`plugin/skills/blueprint-explain/references/anchors.md`](plugin/skills/blueprint-explain/references/anchors.md) |
 | Independent specification reviews and readiness | [`plugin/skills/blueprint/references/design-review.md`](plugin/skills/blueprint/references/design-review.md) |
 | Task and reviewer context packets | [`plugin/skills/blueprint/assets/documents/context-packet.md`](plugin/skills/blueprint/assets/documents/context-packet.md) |
+| Visual direction, interaction and design-system contracts | [`plugin/skills/blueprint/references/visual-design.md`](plugin/skills/blueprint/references/visual-design.md) |
+| Security design review and assessment boundaries | [`plugin/skills/blueprint/references/security-review.md`](plugin/skills/blueprint/references/security-review.md) |
+| Optional specialist setup and capability checks | [`plugin/skills/blueprint-setup/references/optional-specialists.md`](plugin/skills/blueprint-setup/references/optional-specialists.md) |
+| Researching a visual direction with optional design intelligence | [`plugin/skills/blueprint-research/references/design-intelligence.md`](plugin/skills/blueprint-research/references/design-intelligence.md) |
 | Investigating a product reference | [`plugin/skills/blueprint-research/references/reference-investigation.md`](plugin/skills/blueprint-research/references/reference-investigation.md) |
 | Evaluations and the controlled handoff pilot | [`tooling/evals/README.md`](tooling/evals/README.md) |
 | Observability: when a tool is worth it | [`plugin/skills/blueprint-setup/references/observability.md`](plugin/skills/blueprint-setup/references/observability.md) |

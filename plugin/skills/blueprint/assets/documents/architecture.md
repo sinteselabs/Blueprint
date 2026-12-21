@@ -107,7 +107,18 @@ declared a budget: drop this section otherwise. -->
 
 ## Security and privacy
 
-- {{Who can see and do what, where secrets live, how personal data is handled.}}
+<!-- Keep only applicable rows. A design requirement is not evidence that an
+implementation enforces it. Small projects need only the boundaries they have. -->
+
+| Actor and entry point | Protected resource and trust boundary | Enforcement and denied behavior | Verification and owner |
+|---|---|---|---|
+| {{User, other tenant, unauthenticated caller, integration or model tool}} | {{Data/action and where trust changes}} | {{Server-side control, validation, scope and response with no forbidden data}} | {{Requirement/AC ID, negative check, task and prerequisites}} |
+
+- **Data lifecycle:** {{Collection, access, retention, deletion and redacted logs; reference the data classification when present.}}
+- **Secrets and identity:** {{Established libraries/platform facilities, secret references, session and privilege lifecycle. Never secret values.}}
+- **External inputs and side effects:** {{Applicable upload/outbound-resource limits, webhook identity, replay/idempotency and partial-failure rules.}}
+- **Dependencies:** {{Provenance, version/advisory checks and who acts on findings.}}
+- **Assessment boundary:** {{Design-only / source review / authorized runtime testing; exact source or target scope, evidence and unresolved coverage. A partial review does not mean clean.}}
 
 ## Reorganisation: {{name}}
 

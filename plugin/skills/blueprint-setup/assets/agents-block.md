@@ -61,6 +61,12 @@ that replaces one changes its line here.
    packet to read applicable sources and invariants, verify their versions, and
    return evidence by acceptance ID. Do not send builder session history to an
    independent reviewer. A packet never expands tool permissions.
+   For screens, read the canonical design sources and their precedence before
+   changing tokens or components. Keep visual review, UX/accessibility review
+   and implemented browser evidence separate. Use a chosen companion only
+   within its task's authorized scope; setup or a plan does not authorize a
+   scan, active request or generated proof execution. Report source-supported
+   security claims separately from runtime-verified findings and partial coverage.
    It is done when its spec's "Done when" and the plan's "Every task is done
    when" both hold. Run the tests before you say so: a check you could not run
    is said, never counted as passed. A task that adds or changes a command

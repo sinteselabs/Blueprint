@@ -113,6 +113,12 @@ stored brings `data-model` and, when there is personal data,
 visual identity, or where the existing one lives), the commands bring
 `interface-contract`, and the model brings `ai-features`.
 
+For screens, follow [visual and interaction design](visual-design.md): connect
+audience and main actions to a visual direction, register canonical tokens and
+components, and specify responsive behavior, motion and alternative inputs.
+Keep existing brand and design sources; generated recommendations are proposals.
+Assign browser evidence to the task that creates the implemented journey.
+
 Write each one from what the person answered, and no more: a field nobody asked
 for is a field to maintain. What they did not say is left as an open point of
 the document, not invented. The step closes when the documents the project's
@@ -153,6 +159,11 @@ guess, each part only when the project has it:
   numbered Q-01;
 - what it costs to run, when something generates cost or the person declared a
   budget.
+
+When trust boundaries are involved, follow [security review](security-review.md).
+Specify actors, protected resources, enforcement points, denial, data handling
+and the checks that reject an unauthorized action. Keep design concerns apart
+from claims about unimplemented controls or unexecuted security tests.
 
 When the product calls a model, complete the AI features document's approach,
 evaluation and context/action boundaries. Compare deterministic code, one call,
