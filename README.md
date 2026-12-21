@@ -5,8 +5,9 @@
 > **From plain words to a repository ready for agentic development.**
 
 You describe the project you want. Blueprint interviews you, researches the
-choices, writes the requirements and hands back a repository where any coding
-agent already knows the rules, the plan and where to record what it did.
+choices, writes the requirements and reviews the specifications before handing
+them to a coding agent. The repository carries the rules, task contracts,
+acceptance checks and context the next session needs.
 
 [![npm](https://img.shields.io/npm/v/blueprintlabs?label=blueprintlabs)](https://www.npmjs.com/package/blueprintlabs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -36,8 +37,7 @@ What is usually missing is not the code. It is everything before it:
 - **The handover.** A new session, a new machine, a different agent: the context
   is gone and you explain the project again.
 
-Blueprint is the part before the code, done properly, by the agent you already
-use:
+Blueprint connects those steps through the agent you already use:
 
 - **It asks one block of questions at a time** and never invents what you did
   not say.
@@ -60,8 +60,46 @@ use:
 - **It investigates product references.** Observations, inferred mechanisms
   and unknowns stay separate; optional REA tools support artifact and runtime
   questions. Findings become requirements only when they fit your project.
+- **It makes handoffs explicit.** Each task carries stable acceptance IDs,
+  interface shapes, failure behavior, source versions and the evidence to
+  return. A task's checks must be possible with its declared prerequisites.
+- **It plans AI behavior and its evaluation together.** Model features name
+  their baselines, test cases, judges, cost and latency limits, context and
+  action boundaries, rollout conditions and rollback.
 - **Nothing is mandatory but files.** No server, no account, no model of ours.
-  Your project never leaves your machine because of Blueprint.
+  You choose the coding agent and any connected services.
+
+## Before the first implementation task
+
+Blueprint reviews new or changed task specs before handoff. The author keeps
+the project context; reviewers start fresh with selected sources, without the
+builder conversation or episodic memory. The host supplies the sessions and
+enforces whatever tool and filesystem boundaries it supports.
+
+| Review lens | What it checks | When |
+|---|---|---|
+| Comprehension | Restates the behavior, finds contradictions and missing decisions, then compares supporting requirements | Every new or changed spec |
+| UX | Success, loading, empty, error and recovery states; keyboard access, focus and feedback | Screens and changed journeys |
+| Architecture | Module boundaries, ownership, data lifecycle, concurrency and partial failure against scope and budget | Architectural choices and integrations |
+| Implementation readiness | Prerequisites, shared contracts, commands and evidence available at each task's phase | Dependencies or uncertainty could force a guess |
+
+Each finding needs a source, consequence and proposed check. The author
+validates it and records its resolution. Reviews stop after at most two
+automatic revision rounds; unresolved findings remain visible. If a fresh
+reviewer is unavailable, the review is marked not run.
+
+For each consequential acceptance criterion, the spec names a plausible wrong
+implementation and a check that rejects it. A save that reports success without
+persistence should fail that check. A task cannot depend on a manual journey
+whose controls are created by a later task. Producer and consumer contracts
+must agree on values, normalization and errors.
+
+The handoff includes a small context packet: source sections and versions,
+acceptance IDs, invariants, allowed scope, dependencies and expected evidence.
+It references the canonical documents rather than copying the whole project
+history. A finished document and a task ready for implementation are recorded
+separately. Design review precedes code review; browser behavior remains
+unverified until the required browser checks run.
 
 ## Works with any agent
 
@@ -98,7 +136,13 @@ Windows, macOS and Linux, tested on all three with Node 22 and 24.
    └──────────────────────────────────────────────────────┘
           │
           v
-    DEVELOPMENT, task by task, from the plan
+    SPEC REVIEW     fresh context, findings, readiness
+          │
+          v
+    TASK HANDOFF    contracts, source versions, acceptance evidence
+          │
+          v
+    DEVELOPMENT     implementation, tests, independent code review
 ```
 
 The state of the interview lives in a file, so it stops and resumes — tomorrow,
@@ -116,7 +160,10 @@ works out where you are from the state of the folder.
 | A project that exists, and something to add | *"I want to add payments"* | Reads the code first, then specifies only the change |
 | A project that exists, to reorganise inside | *"this file does too much"* | Documents what is there, writes what must keep working, then the change |
 
-A small change does not become a document. It becomes one task with its spec.
+A small change stays in one task spec instead of producing the full document set.
+
+You can also ask *"review this specification before implementation"* without
+starting a new interview or creating project state.
 
 ## Quick start
 
@@ -211,6 +258,11 @@ which reads as none. Its `AGENTS.md` block still lets the agent that built a
 task mark it done. Run the `blueprint-setup` skill again to rewrite the block
 with the review, and to be offered lore and Index Memory.
 
+For a project prepared before 0.6.0, update the installed skills and run
+`blueprint-setup` again to refresh the repository instructions. Ask Blueprint
+to review the specs you are about to implement. Existing specs without a design
+review are unverified; updating the skills does not approve or rewrite them.
+
 Then open your coding agent in the folder and say what you want to do.
 
 ## What you get
@@ -228,6 +280,17 @@ code, a product that calls a model.
 | Decisions, each with its reason | Interface contract |
 | The plan, one spec per task | AI features of the product |
 | A roadmap of the code, so an agent reads only the area of its task | Test plan, playbooks per role |
+
+Task specs include stable acceptance IDs, false-success probes, evidence
+prerequisites and implementation context. Design review findings and readiness
+live in the plan, or in the spec for a small change.
+
+When the product itself calls a model, the AI features document compares
+deterministic code, a single model call, a workflow and an autonomous agent as
+applicable. It specifies versioned development and held-out cases, evaluator
+limits and human calibration, cost and latency targets, rollout and rollback.
+Context provenance, memory retention, permitted actions, retries, uncertainty
+and runtime limits are part of the contract.
 
 Every task the agent finishes ends with how to test it — what you run or open,
 and what you should see — and with where to look first in what changed, hardest
@@ -257,8 +320,8 @@ implements yet, and which ids in the code no document explains.
 
 | Skill | What it does |
 |---|---|
-| `blueprint` | The way in. Finds the starting point and conducts the steps |
-| `blueprint-research` | The standard research process: dated sources, your criteria, one recommendation |
+| `blueprint` | Finds the starting point, conducts the interview and reviews specifications before implementation |
+| `blueprint-research` | Decision research and focused product investigations, with dated evidence, inferences, unknowns and recommendations |
 | `blueprint-decide` | Decisions that are costly to undo: options, a recommendation, and your answer |
 | `blueprint-survey` | Reads an existing project before asking anything |
 | `blueprint-record` | The project's state and journal, and what it learns about how you work |
@@ -268,21 +331,45 @@ implements yet, and which ids in the code no document explains.
 
 ## What stays yours
 
-- **Nothing is sent anywhere.** Blueprint has no server and no telemetry. It is
-  instructions your agent follows, inside the permissions you already gave it.
-- **Installing runs nothing.** The plugin carries skills, not hooks or servers.
-  The only code in the product is the CLI's project check and anchor engine, and they only read. The plugin itself holds no script.
+- **Blueprint has no server or telemetry.** Your coding agent's model provider
+  and any enabled research, memory or document services follow their own data
+  policies and the permissions you give them.
+- **The plugin contains instructions and templates.** It has no scripts, hooks
+  or servers. The CLI's `init` and `update` commands write installation files;
+  `check`, `why`, `trace`, `map` and `budget` only read.
 - **Keys never reach a file of the project,** and never the journal.
 - **Outside the project folder,** the agent reads only with your permission, and
   only folder names and Blueprint's own state.
 
-One thing to be precise about, because the folder contains it: **`tooling/` is
-this repository's own tooling and is not part of the product.** The plugin
-never loads or runs any of it. It holds the checks that guard a change here
-and the tests that run Blueprint in real agent sessions, and it reaches the
-network for nothing. It travels in the plugin folder only because the
-repository root is the plugin root. Nothing installs it, nothing calls it, and
-deleting it would change nothing for anyone who uses Blueprint.
+**`tooling/` belongs to this repository, outside the plugin root.** It contains
+repository checks, real agent-session tests and specification evaluation
+experiments. It is excluded from the npm package and the plugin never loads
+it. Live session tests use the installed agent account and can access the
+network; offline checks need no model.
+
+## Design influences and evidence
+
+These sources inform specific parts of Blueprint:
+
+| Source | What Blueprint takes from it |
+|---|---|
+| [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) | The author retains context while fresh reviewers challenge the specification. Blueprint adapts this principle within its interview and handoff process |
+| [Antigravity verification workflows](https://antigravity.google/docs/learn/verification-and-guardrails/) | Bounded specialist work and explicit verification evidence. Blueprint specifies review lenses and records which checks ran; the host provides subagents and browser tools |
+| [REA](https://github.com/morluto/rea) | Optional artifact and runtime investigation for product-reference questions that documentation and source cannot answer. Availability and coverage must be checked before claiming inspection |
+| [Anthropic's agent evaluation guidance](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) | Explicit cases, grading limits and retained execution evidence. Blueprint's own experiments compare reviews against a generalist baseline |
+| [Agent Skills](https://agentskills.io) | Portable instructions, references and templates that coding agents can read |
+
+EGM and Antigravity are not required dependencies. REA is optional. Blueprint
+provides the planning and review method; execution sessions, scheduling and
+runtime permissions belong to the host or orchestrator you use.
+
+The repository's [evaluation tooling](tooling/evals/README.md) retains prompts,
+source hashes, model identifiers when reported, replies, time and cost.
+Unavailable sessions stay incomplete. Public development cases test specific
+gaps and complete controls; matching a source quote is not proof that a
+reviewer's judgment is correct. These experiments do not establish general
+specialist superiority. A controlled pilot exercises planning, fresh review
+and draft handoff separately from implementation and browser QA.
 
 ## Optional, never required
 
@@ -318,6 +405,10 @@ offered only when they are worth it for your project:
 | What the project check verifies | [`plugin/skills/blueprint-status/references/check-list.md`](plugin/skills/blueprint-status/references/check-list.md) |
 | The state file's format | [`plugin/skills/blueprint-record/references/state-format.md`](plugin/skills/blueprint-record/references/state-format.md) |
 | The anchor convention: a requirement's id in the code | [`plugin/skills/blueprint-explain/references/anchors.md`](plugin/skills/blueprint-explain/references/anchors.md) |
+| Independent specification reviews and readiness | [`plugin/skills/blueprint/references/design-review.md`](plugin/skills/blueprint/references/design-review.md) |
+| Task and reviewer context packets | [`plugin/skills/blueprint/assets/documents/context-packet.md`](plugin/skills/blueprint/assets/documents/context-packet.md) |
+| Investigating a product reference | [`plugin/skills/blueprint-research/references/reference-investigation.md`](plugin/skills/blueprint-research/references/reference-investigation.md) |
+| Evaluations and the controlled handoff pilot | [`tooling/evals/README.md`](tooling/evals/README.md) |
 | Observability: when a tool is worth it | [`plugin/skills/blueprint-setup/references/observability.md`](plugin/skills/blueprint-setup/references/observability.md) |
 | Working on Blueprint itself | [`AGENTS.md`](AGENTS.md) |
 | This repository's own tooling and checks | [`tooling/README.md`](tooling/README.md) |
