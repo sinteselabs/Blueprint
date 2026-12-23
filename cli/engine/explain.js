@@ -383,7 +383,13 @@ export function budget(all, base) {
     }
     let added = 0;
     try {
-      if (statSync(full).size <= TOO_BIG) added = readFileSync(full, "utf8").split(/\r?\n/).length;
+      if (statSync(full).size <= TOO_BIG) {
+        const text = readFileSync(full, "utf8");
+        for (const char of text) {
+          if (char === "\n") added += 1;
+        }
+        if (text.length > 0 && !text.endsWith("\n")) added += 1;
+      }
     } catch {
       continue;
     }
