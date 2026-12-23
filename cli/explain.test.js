@@ -252,6 +252,38 @@ describe("blueprint budget", () => {
     assert.match(out, /Biggest: src\/bulk/);
   });
 
+  it("keeps an untracked file of exactly 400 lines within budget", async () => {
+    const folder = committed("budget-exact-limit");
+    writeFileSync(join(folder, "src", "exact.js"), "// line\n".repeat(400), "utf8");
+
+    const { code, out } = await cli(folder, "budget", "--json");
+    const result = JSON.parse(out);
+
+    assert.equal(result.lines, 400);
+    assert.equal(result.over, false);
+    assert.equal(code, 0, out);
+  });
+
+  it("counts lines correctly in untracked files with different line endings", async () => {
+    const folder = committed("budget-line-endings");
+    const cases = [
+      ["", 0],
+      ["// one", 1],
+      ["// one\n\n// three", 3],
+      ["// one\r\n// two\r\n", 2],
+    ];
+
+    for (const [text, expected] of cases) {
+      writeFileSync(join(folder, "src", "lines.js"), text, "utf8");
+
+      const { code, out } = await cli(folder, "budget", "--json");
+      const result = JSON.parse(out);
+
+      assert.equal(code, 0, out);
+      assert.equal(result.lines, expected, JSON.stringify(text));
+    }
+  });
+
   it("is over budget on one very long new file too", async () => {
     const folder = committed("budget-long");
     writeFileSync(join(folder, "src", "huge.js"), "// one long new file\n".repeat(500), "utf8");
